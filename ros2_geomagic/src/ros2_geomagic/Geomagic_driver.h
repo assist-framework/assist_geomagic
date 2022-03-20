@@ -1,6 +1,6 @@
 #pragma once
 
-#include <ros2_robot/RobotViewer.h>
+#include <ros2_robot/RobotInterface.h>
 #include <ros2_geomagic/geomagic_model.h>
 #include <ros2_geomagic/wrapper.h>
 #include <chrono>
@@ -11,26 +11,10 @@ namespace ros2::geomagic {
 using namespace std::chrono_literals;
 using namespace haptic::geomagic;
 
-static sofa::type::Mat<4,4, GLdouble> getInitialTransform() {
-    sofa::type::Mat<4,4, GLdouble> M;
-
-    const sofa::type::Rigid transformOmni1(sofa::type::Vector3(0,0,0),sofa::type::Quatd(sofa::type::Vector3(1,0,0),-M_PI/2));
-    const sofa::type::Rigid transformOmni2(sofa::type::Vector3(0,0,2.3483),sofa::type::Quatd(sofa::type::Vector3(0,0,1),-M_PI/2));
-    const sofa::type::Rigid transformOmni3(sofa::type::Vector3(-16.8473,0,0),sofa::type::Quatd(sofa::type::Vector3(1,0,0),M_PI));
-
-    const sofa::type::Rigid T = transformOmni1*transformOmni2*transformOmni3;
-    T.writeOpenGlMatrix((double*) M.ptr());
-
-    return M;
-}
-
-//change the axis of the omni
-static const sofa::type::Mat<4,4, GLdouble> initialTransform = getInitialTransform();
-
-class Geomagic_driver : public robot::RobotViewer<GeomagicModel> {
+class Geomagic_driver : public robot::RobotInterface<GeomagicModel> {
 public:
 
-    SOFA_CLASS(Geomagic_driver,SOFA_TEMPLATE(robot::RobotViewer,GeomagicModel));
+    SOFA_CLASS(Geomagic_driver,SOFA_TEMPLATE(robot::RobotInterface,GeomagicModel));
 
     typedef sofa::type::Vec<GeomagicModel::size(),double> Joint;
 
@@ -105,49 +89,6 @@ public:
 //        }
 
         updatePositionData();
-    }
-
-
-
-    void draw(const sofa::core::visual::VisualParams * flag) override {
-        glPushMatrix();
-
-            sofa::type::Mat<4,4, GLdouble> M;
-            d_positionBase.getValue().writeOpenGlMatrix((double*) M.ptr());
-            glMultMatrixd((double*) M.ptr());
-
-            //scale the omni
-            glScaled(d_scale.getValue(),d_scale.getValue(),d_scale.getValue());
-            //change the initial frame of the omni
-            glMultMatrixd((double*) initialTransform.ptr());
-
-            robot::RobotViewer<GeomagicModel>::draw(flag);
-
-        glPopMatrix();
-
-//        glDisable(GL_LIGHTING);
-//        glDisable(GL_DEPTH);
-        glPointSize(10);
-        sofa::type::Vector3 P = d_position.getValue().getCenter();
-        sofa::type::Vector3 X = d_position.getValue().getOrientation().rotate(sofa::type::Vector3(d_scale.getValue()*10,0,0));
-        sofa::type::Vector3 Y = d_position.getValue().getOrientation().rotate(sofa::type::Vector3(0,d_scale.getValue()*10,0));
-        sofa::type::Vector3 Z = d_position.getValue().getOrientation().rotate(sofa::type::Vector3(0,0,d_scale.getValue()*10));
-
-        glLineWidth(1);
-        glBegin(GL_LINES);
-            glColor3d(1,0,0);
-            glVertex3d(P[0],     P[1],     P[2]);
-            glVertex3d(P[0]+X[0],P[1]+X[1],P[2]+X[2]);
-            glColor3d(0,1,0);
-            glVertex3d(P[0],     P[1],     P[2]);
-            glVertex3d(P[0]+Y[0],P[1]+Y[1],P[2]+Y[2]);
-            glColor3d(0,0,1);
-            glVertex3d(P[0],     P[1],     P[2]);
-            glVertex3d(P[0]+Z[0],P[1]+Z[1],P[2]+Z[2]);
-        glEnd();
-
-//        glEnable(GL_DEPTH);
-
     }
 
     static HDCallbackCode copyDeviceDataCallback(void * pUserData)
