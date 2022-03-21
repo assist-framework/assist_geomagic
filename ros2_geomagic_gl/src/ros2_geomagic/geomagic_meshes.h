@@ -1,13 +1,13 @@
 #pragma once
 
 #include <math.h>
-#include <ros2_geomagic_gl/mesh/mesh0.h>
-#include <ros2_geomagic_gl/mesh/mesh1.h>
-#include <ros2_geomagic_gl/mesh/mesh2.h>
-#include <ros2_geomagic_gl/mesh/mesh3.h>
-#include <ros2_geomagic_gl/mesh/mesh4.h>
-#include <ros2_geomagic_gl/mesh/mesh5.h>
-#include <ros2_geomagic_gl/mesh/mesh6.h>
+#include <ros2_geomagic/mesh/mesh0.h>
+#include <ros2_geomagic/mesh/mesh1.h>
+#include <ros2_geomagic/mesh/mesh2.h>
+#include <ros2_geomagic/mesh/mesh3.h>
+#include <ros2_geomagic/mesh/mesh4.h>
+#include <ros2_geomagic/mesh/mesh5.h>
+#include <ros2_geomagic/mesh/mesh6.h>
 
 namespace ros2::geomagic {
 

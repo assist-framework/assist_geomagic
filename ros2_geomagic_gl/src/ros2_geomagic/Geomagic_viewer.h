@@ -1,15 +1,12 @@
 #pragma once
 
-#include <Eigen/Core>
-#include <Eigen/Dense>
-#include <Eigen/Geometry>
+#include <GL/gl.h>
 #include <sofa/core/visual/VisualModel.h>
 #include <sofa/type/RigidTypes.h>
-#include <GL/gl.h>
 #include <sofa/core/objectmodel/DataCallback.h>
-#include <ros2_robot_gl/RobotViewer.h>
+#include <ros2_robot/RobotViewer.h>
 #include <ros2_geomagic/Geomagic_driver.h>
-#include <ros2_geomagic_gl/geomagic_meshes.h>
+#include <ros2_geomagic/geomagic_meshes.h>
 
 namespace ros2::geomagic {
 

@@ -26,6 +26,8 @@ public:
 
     sofa::core::objectmodel::DataCallback c_scheduler;
 
+    sofa::core::objectmodel::DataCallback c_posData;
+
     sofa::Data<Joint> d_joints;
     sofa::Data<Rigid> d_position;
 
@@ -39,6 +41,9 @@ public:
     , d_position(initData(&d_position, Rigid(), "position", "Out position")) {
         c_scheduler.addInput(&d_scheduler);
         c_scheduler.addCallback(std::bind(&Geomagic_driver::haptic_loop,this));
+
+        c_posData.addInputs({&d_positionBase,&d_orientationTool,&d_scale});
+        c_posData.addCallback(std::bind(&Geomagic_driver::updatePositionData,this));
     }
 
     void init() {
