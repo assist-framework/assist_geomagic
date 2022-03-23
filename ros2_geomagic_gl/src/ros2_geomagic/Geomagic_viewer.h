@@ -39,10 +39,15 @@ public:
     typedef sofa::type::Quatd Quat;
     typedef sofa::type::Mat3x3d Matrix3d;
 
+    sofa::Data<bool> d_active;
+
     GeomagicViewer(Geomagic_driver * robot)
-    : ros2::robot::RobotViewer<Geomagic_driver,GeomagicMeshes>(robot) {}
+    : ros2::robot::RobotViewer<Geomagic_driver,GeomagicMeshes>(robot)
+    , d_active(initData(&d_active, true, "active","Activate drawing")) {}
 
     void draw(Geomagic_driver * robot, const sofa::core::visual::VisualParams * flag) override {
+        if (!d_active.getValue()) return;
+
         glPushMatrix();
 
             sofa::type::Mat<4,4, GLdouble> M;
