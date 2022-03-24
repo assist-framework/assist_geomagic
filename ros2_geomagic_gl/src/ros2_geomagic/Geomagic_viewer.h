@@ -46,7 +46,7 @@ public:
     , d_active(initData(&d_active, true, "active","Activate drawing")) {}
 
     void draw(Geomagic_driver * robot, const sofa::core::visual::VisualParams * flag) override {
-        if (!d_active.getValue()) return;
+        if (d_active.getValue()) {
 
         glPushMatrix();
 
@@ -63,6 +63,7 @@ public:
             ros2::robot::RobotViewer<Geomagic_driver,GeomagicMeshes>::draw(robot,flag);
 
         glPopMatrix();
+        }
 
 //        glDisable(GL_LIGHTING);
 //        glDisable(GL_DEPTH);
