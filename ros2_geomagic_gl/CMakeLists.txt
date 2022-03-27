@@ -23,3 +23,5 @@ find_package(ros2_robot_gl REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
 target_link_libraries(${PROJECT_NAME} ros2_geomagic ros2_robot_gl)
+
+create_package()
