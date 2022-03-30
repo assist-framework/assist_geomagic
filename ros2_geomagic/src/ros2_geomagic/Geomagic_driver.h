@@ -23,6 +23,8 @@ public:
     sofa::Data<Rigid> d_positionBase;
     sofa::Data<Quat> d_orientationTool;
     sofa::Data<double> d_scale;
+    sofa::Data<bool> d_button1;
+    sofa::Data<bool> d_button2;
 
     sofa::core::objectmodel::DataCallback c_scheduler;
 
@@ -37,6 +39,8 @@ public:
     , d_positionBase(initData(&d_positionBase, Rigid(), "positionBase", "Position Base"))
     , d_orientationTool(initData(&d_orientationTool, Quat(), "orientationTool", "Orientation Tool"))
     , d_scale(initData(&d_scale, 1.0, "scale", "Scale "))
+    , d_button1(initData(&d_button1, "button1", "Button 1"))
+    , d_button2(initData(&d_button2, "button2", "Button 1"))
     , d_joints(initData(&d_joints, Joint(), "joint", "Out joints"))
     , d_position(initData(&d_position, Rigid(), "position", "Out position")) {
         c_scheduler.addInput(&d_scheduler);
@@ -196,6 +200,10 @@ public:
         posDevice.getOrientation() = orientationBase * orientation * orientationTool;
 
         d_position.setValue(posDevice);
+
+        //copy button state
+        d_button1.setValue(m_simuData.buttonState & HD_DEVICE_BUTTON_1);
+        d_button2.setValue(m_simuData.buttonState & HD_DEVICE_BUTTON_2);
     }
 
 private:
