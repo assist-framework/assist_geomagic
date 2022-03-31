@@ -4,7 +4,7 @@
 #include <ros2_geomagic/geomagic_model.h>
 #include <ros2_geomagic/wrapper.h>
 #include <chrono>
-#include <sofa/core/objectmodel/DataCallback.h>
+#include <ros2/flow/DataCallback.h>
 
 namespace ros2::geomagic {
 
@@ -14,24 +14,22 @@ using namespace haptic::geomagic;
 class Geomagic_driver : public robot::RobotInterface<GeomagicModel> {
 public:
 
-    SOFA_CLASS(Geomagic_driver,SOFA_TEMPLATE(robot::RobotInterface,GeomagicModel));
+    typedef flow::Vec<GeomagicModel::size(),double> Joint;
 
-    typedef sofa::type::Vec<GeomagicModel::size(),double> Joint;
+    Data<unsigned> d_scheduler;
+    Data<std::string> d_device;
+    Data<Rigid> d_positionBase;
+    Data<Quat> d_orientationTool;
+    Data<double> d_scale;
+    Data<bool> d_button1;
+    Data<bool> d_button2;
 
-    sofa::Data<unsigned> d_scheduler;
-    sofa::Data<std::string> d_device;
-    sofa::Data<Rigid> d_positionBase;
-    sofa::Data<Quat> d_orientationTool;
-    sofa::Data<double> d_scale;
-    sofa::Data<bool> d_button1;
-    sofa::Data<bool> d_button2;
+    DataCallback c_scheduler;
 
-    sofa::core::objectmodel::DataCallback c_scheduler;
+    DataCallback c_posData;
 
-    sofa::core::objectmodel::DataCallback c_posData;
-
-    sofa::Data<Joint> d_joints;
-    sofa::Data<Rigid> d_position;
+    Data<Joint> d_joints;
+    Data<Rigid> d_position;
 
     Geomagic_driver()
     : d_scheduler(initData(&d_scheduler, "scheduler", "Scheduler"))
@@ -181,9 +179,9 @@ public:
         position[1] = m_simuData.transform[12+1] * 0.1;
         position[2] = m_simuData.transform[12+2] * 0.1;
 
-        sofa::type::Mat3x3d M(sofa::type::Mat3x3d::Line(m_simuData.transform[0], m_simuData.transform[4], m_simuData.transform[8]),
-                              sofa::type::Mat3x3d::Line(m_simuData.transform[1], m_simuData.transform[5], m_simuData.transform[9]),
-                              sofa::type::Mat3x3d::Line(m_simuData.transform[2], m_simuData.transform[6], m_simuData.transform[10]));
+        Mat3x3d M(Mat3x3d::Line(m_simuData.transform[0], m_simuData.transform[4], m_simuData.transform[8]),
+                  Mat3x3d::Line(m_simuData.transform[1], m_simuData.transform[5], m_simuData.transform[9]),
+                  Mat3x3d::Line(m_simuData.transform[2], m_simuData.transform[6], m_simuData.transform[10]));
 
         Quat orientation;
         orientation.fromMatrix(M);

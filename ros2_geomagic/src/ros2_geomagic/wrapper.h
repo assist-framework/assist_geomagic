@@ -104,6 +104,6 @@ HDAPI HDSchedulerHandle HDAPIENTRY hdScheduleAsynchronous(HDSchedulerCallback pC
 
 HDAPI void HDAPIENTRY hdScheduleSynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority);
 
-} // namespace component
+}
 
-} // namespace sofa
+}
