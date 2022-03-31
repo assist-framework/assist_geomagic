@@ -30,9 +30,9 @@ class GeomagicViewer : public ros2::robot::RobotViewer<Geomagic_driver,GeomagicM
 public:
     typedef typename Geomagic_driver::MODEL MODEL;
 
-    typedef flow::Vec<MODEL::size(),double> Joint;
-    typedef flow::Vec<6,bool> TargetDof;
-    typedef flow::Vec<MODEL::size(),bool> JointDof;
+    typedef Vec<MODEL::size(),double> Joint;
+    typedef Vec<6,bool> TargetDof;
+    typedef Vec<MODEL::size(),bool> JointDof;
 
     Data<bool> d_active;
 

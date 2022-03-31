@@ -14,7 +14,7 @@ using namespace haptic::geomagic;
 class Geomagic_driver : public robot::RobotInterface<GeomagicModel> {
 public:
 
-    typedef flow::Vec<GeomagicModel::size(),double> Joint;
+    typedef Vec<GeomagicModel::size(),double> Joint;
 
     Data<unsigned> d_scheduler;
     Data<std::string> d_device;
