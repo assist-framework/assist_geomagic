@@ -46,6 +46,16 @@ public:
 
         c_posData.addInputs({&d_positionBase,&d_orientationTool,&d_scale});
         c_posData.addCallback(std::bind(&Geomagic_driver::updatePositionData,this));
+
+        m_hStateHandle = HD_INVALID_HANDLE;
+    }
+
+    virtual ~Geomagic_driver() {
+        if (m_hStateHandle == HD_INVALID_HANDLE) return;
+
+        hdUnschedule(m_hStateHandle);
+        hdStopScheduler();
+        hdDisableDevice(m_hHD);
     }
 
     void init() {

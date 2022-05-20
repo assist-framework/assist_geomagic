@@ -61,6 +61,18 @@ HDAPI void HDAPIENTRY hdScheduleSynchronous(HDSchedulerCallback pCallback, void 
 	::hdScheduleSynchronous(pCallback,pUserData,nPriority);
 }
 
+HDAPI void HDAPIENTRY hdUnschedule(HDSchedulerHandle handle) {
+    ::hdUnschedule(handle);
+}
+
+HDAPI void HDAPIENTRY hdStopScheduler() {
+    ::hdStopScheduler();
+}
+
+HDAPI void HDAPIENTRY hdDisableDevice(HHD hHD) {
+    ::hdDisableDevice(hHD);
+}
+
 }
 
 }

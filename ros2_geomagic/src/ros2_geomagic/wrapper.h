@@ -104,6 +104,12 @@ HDAPI HDSchedulerHandle HDAPIENTRY hdScheduleAsynchronous(HDSchedulerCallback pC
 
 HDAPI void HDAPIENTRY hdScheduleSynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority);
 
+HDAPI void HDAPIENTRY hdUnschedule(HDSchedulerHandle handle);
+
+HDAPI void HDAPIENTRY hdStopScheduler();
+
+HDAPI void HDAPIENTRY hdDisableDevice(HHD hHD);
+
 }
 
 }
