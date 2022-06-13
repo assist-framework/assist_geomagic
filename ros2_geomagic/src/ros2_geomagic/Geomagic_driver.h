@@ -4,7 +4,7 @@
 #include <ros2_geomagic/geomagic_model.h>
 #include <ros2_geomagic/wrapper.h>
 #include <chrono>
-#include <ros2/flow/DataCallback.h>
+#include <ros2/flow/data/DataCallback.h>
 
 namespace ros2::geomagic {
 

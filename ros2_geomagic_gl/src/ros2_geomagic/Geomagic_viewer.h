@@ -3,7 +3,7 @@
 #include <GL/gl.h>
 #include <ros2/flow/gl/VisualModel.h>
 #include <ros2/flow/type/RigidTypes.h>
-#include <ros2/flow/DataCallback.h>
+#include <ros2/flow/data/DataCallback.h>
 #include <ros2_robot/RobotViewer.h>
 #include <ros2_geomagic/Geomagic_driver.h>
 #include <ros2_geomagic/geomagic_meshes.h>
