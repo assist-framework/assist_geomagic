@@ -40,7 +40,7 @@ public:
     : ros2::robot::RobotViewer<Geomagic_driver,GeomagicMeshes>(robot)
     , d_active(initData(&d_active, true, "active","Activate drawing")) {}
 
-    void draw(Geomagic_driver * robot, const flow::gl::VisualParams * flag) override {
+    void draw(Geomagic_driver * robot) override {
         if (d_active.getValue()) {
 
         glPushMatrix();
@@ -55,7 +55,7 @@ public:
             //change the initial frame of the omni
             glMultMatrixd((double*) initialTransform.ptr());
 
-            ros2::robot::RobotViewer<Geomagic_driver,GeomagicMeshes>::draw(robot,flag);
+            ros2::robot::RobotViewer<Geomagic_driver,GeomagicMeshes>::draw(robot);
 
         glPopMatrix();
         }
