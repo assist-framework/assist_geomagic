@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(ros2_geomagic)
+project(assist_geomagic_gl)
 
 set(CMAKE_CXX_STANDARD 17)
 add_compile_options(-Wall -Wextra -Wpedantic)
@@ -18,9 +18,13 @@ file(GLOB_RECURSE SOURCE_FILES
     "src/*.cpp"
 )
 
-find_package(ros2_robot REQUIRED)
+find_package(assist_geomagic REQUIRED)
+find_package(assist_gl REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
-target_link_libraries(${PROJECT_NAME} HD ros2_robot)
+target_link_libraries(${PROJECT_NAME} assist_geomagic assist_gl)
 
-create_package()
+assist_create_autoload(${PROJECT_NAME}
+    assist_geomagic
+    assist_gl
+)

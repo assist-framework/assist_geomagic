@@ -1,56 +1,44 @@
 #pragma once
 
-#include <ros2_robot/RobotInterface.h>
-#include <ros2_geomagic/geomagic_model.h>
-#include <ros2_geomagic/wrapper.h>
-#include <chrono>
-#include <ros2/flow/data/DataCallback.h>
+#include <assist/robot/RobotModel.h>
+#include <assist/geomagic/geomagic_model.h>
+#include <assist/geomagic/wrapper.h>
+#include <assist/core/model/nodes/TaskNode.h>
 
-namespace ros2::geomagic {
+namespace assist::geomagic {
 
 using namespace std::chrono_literals;
-using namespace haptic::geomagic;
 
-class Geomagic_driver : public robot::RobotInterface<GeomagicModel> {
+class Geomagic_Driver : public core::TaskNode {
 public:
-
+    typedef GeomagicModel MODEL;
     typedef Vec<GeomagicModel::size(),double> Joint;
 
-    Data<unsigned> d_scheduler;
-    Data<std::string> d_device;
-    Data<Rigid> d_positionBase;
-    Data<Quat> d_orientationTool;
-    Data<double> d_scale;
-    Data<bool> d_button1;
-    Data<bool> d_button2;
+    Params<std::string> d_device;
+    Params<Rigid> d_positionBase;
+    Params<Quat> d_orientationTool;
+    Params<double> d_scale;
+    Params<Joint> d_joints;
 
-    DataCallback c_scheduler;
+    DataOut<Rigid> d_position;
+    DataOut<bool> d_button1;
+    DataOut<bool> d_button2;
 
-    DataCallback c_posData;
-
-    Data<Joint> d_joints;
-    Data<Rigid> d_position;
-
-    Geomagic_driver()
-    : d_scheduler(initData(&d_scheduler, "scheduler", "Scheduler"))
-    , d_device(initData(&d_device, std::string("Default Device"), "device", "Device name"))
-    , d_positionBase(initData(&d_positionBase, Rigid(), "positionBase", "Position Base"))
-    , d_orientationTool(initData(&d_orientationTool, Quat(), "orientationTool", "Orientation Tool"))
-    , d_scale(initData(&d_scale, 1.0, "scale", "Scale "))
-    , d_button1(initData(&d_button1, "button1", "Button 1"))
-    , d_button2(initData(&d_button2, "button2", "Button 1"))
-    , d_joints(initData(&d_joints, Joint(), "joint", "Out joints"))
-    , d_position(initData(&d_position, Rigid(), "position", "Out position")) {
-        c_scheduler.addInput(&d_scheduler);
-        c_scheduler.addCallback(std::bind(&Geomagic_driver::haptic_loop,this));
-
-        c_posData.addInputs({&d_positionBase,&d_orientationTool,&d_scale});
-        c_posData.addCallback(std::bind(&Geomagic_driver::updatePositionData,this));
-
+    Geomagic_Driver()
+    : d_device(initParams(&d_device, std::string("Default Device"), "device", "Device name"))
+    , d_positionBase(initParams(&d_positionBase, Rigid(), "positionBase", "Position Base"))
+    , d_orientationTool(initParams(&d_orientationTool, Quat(), "orientationTool", "Orientation Tool"))
+    , d_scale(initParams(&d_scale, 1.0, "scale", "Scale "))
+    , d_joints(initParams(&d_joints, Joint(), "joint", "Out joints"))
+    , d_position(initDataOut(&d_position, Rigid(), "position", "Out position"))
+    , d_button1(initDataOut(&d_button1, "button1", "Button 1"))
+    , d_button2(initDataOut(&d_button2, "button2", "Button 1"))
+    {
         m_hStateHandle = HD_INVALID_HANDLE;
+        assist::core::helper::Scheduler::addScheduler(this,"geomagic",[this](){ haptic_loop(); },0);
     }
 
-    virtual ~Geomagic_driver() {
+    virtual ~Geomagic_Driver() {
         if (m_hStateHandle == HD_INVALID_HANDLE) return;
 
         hdUnschedule(m_hStateHandle);
@@ -71,7 +59,6 @@ public:
 
         hdMakeCurrentDevice(m_hHD);
         hdEnable(HD_FORCE_OUTPUT);
-        //    hdEnable(HD_MAX_FORCE_CLAMPING);
 
         m_hStateHandle = hdScheduleAsynchronous( stateCallback, this, HD_DEFAULT_SCHEDULER_PRIORITY);
 
@@ -88,29 +75,12 @@ public:
             return;
         }
 
-//        for (unsigned i=0;i<6;i++) {
-//            Rigid R = Rigid::getLinkTransformation(getModel()->getTheta(i),
-//                                                   getModel()->getAlpha(i),
-//                                                   getModel()->getOffset(i),
-//                                                   getModel()->getLength(i),
-//                                                   0);
-//            double N[16];
-//            R.writeOpenGlMatrix((double*)N);
-
-//            std::cout << "DH " << i << " = [" << std::endl;
-//            for (unsigned k=0;k<16;k++) {
-//                std::cout << N[k] << " ";
-//                if (k%4==3) std::cout << "," << std::endl;
-//            }
-//            std::cout << "]" << std::endl << std::endl;;
-//        }
-
         updatePositionData();
     }
 
     static HDCallbackCode copyDeviceDataCallback(void * pUserData)
     {
-        Geomagic_driver * driver = (Geomagic_driver * ) pUserData;
+        Geomagic_Driver * driver = (Geomagic_Driver * ) pUserData;
         driver->m_simuData = driver->m_omniData;
         return HD_CALLBACK_DONE;
     }
@@ -118,7 +88,7 @@ public:
 
     static HDCallbackCode stateCallback(void * userData) {
         HDErrorInfo error;
-        Geomagic_driver * driver = (Geomagic_driver * ) userData;
+        Geomagic_Driver * driver = (Geomagic_Driver * ) userData;
 
 //        semaphore.wait();
         hdMakeCurrentDevice(driver->m_hHD);
@@ -163,8 +133,7 @@ public:
         return HD_CALLBACK_CONTINUE;
     }
 
-    const Joint & getJoints() const override { return d_joints.getValue(); }
-
+    const Joint & getJoints() const { return d_joints.getValue(); }
 
     void haptic_loop() {
         hdScheduleSynchronous(copyDeviceDataCallback, this, HD_DEFAULT_SCHEDULER_PRIORITY);
@@ -173,7 +142,7 @@ public:
 
     void updatePositionData() {
         //copy angle
-        Joint & joints = *d_joints.beginEdit();
+        Joint & joints = d_joints.beginEdit();
         joints[0] =  m_simuData.angle1[0];
         joints[1] =  m_simuData.angle1[1];
         joints[2] =  -(M_PI/2)+m_simuData.angle1[2]-m_simuData.angle1[1];

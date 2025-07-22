@@ -1,6 +1,6 @@
 #pragma once
 
-namespace ros2 {
+namespace assist::geomagic {
 
 namespace GeomagicModel_Mesh1 {
 

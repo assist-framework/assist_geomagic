@@ -1,8 +1,6 @@
 #pragma once
 
-namespace haptic {
-
-namespace geomagic {
+namespace assist::geomagic {
 	
 #ifndef HD_EXPORT_H_DEFINE
 #define HD_EXPORT_H_DEFINE
@@ -109,7 +107,5 @@ HDAPI void HDAPIENTRY hdUnschedule(HDSchedulerHandle handle);
 HDAPI void HDAPIENTRY hdStopScheduler();
 
 HDAPI void HDAPIENTRY hdDisableDevice(HHD hHD);
-
-}
 
 }

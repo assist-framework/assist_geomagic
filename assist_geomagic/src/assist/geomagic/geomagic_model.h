@@ -2,7 +2,7 @@
 
 #include <math.h>
 
-namespace ros2 {
+namespace assist::geomagic {
 
 struct GeomagicModel {
 

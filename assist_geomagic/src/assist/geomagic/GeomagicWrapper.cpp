@@ -4,9 +4,7 @@
 #include <HDU/hduError.h>
 #include <HDU/hduVector.h>
 
-namespace haptic {
-
-namespace geomagic {
+namespace assist::geomagic {
 	
 HDAPI void HDAPIENTRY hdMakeCurrentDevice(HHD hHD) {
 	::hdMakeCurrentDevice(hHD);
@@ -71,8 +69,6 @@ HDAPI void HDAPIENTRY hdStopScheduler() {
 
 HDAPI void HDAPIENTRY hdDisableDevice(HHD hHD) {
     ::hdDisableDevice(hHD);
-}
-
 }
 
 }

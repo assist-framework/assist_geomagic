@@ -1,7 +1,3 @@
- 
+add_assist_plugin(assist_geomagic)
+add_assist_plugin(assist_geomagic_gl)
 
-add_subdirectory(ros2_geomagic)
-
-if (NOT DEFINED BUILD_FLOW_GL OR ${BUILD_FLOW_GL})
-    add_subdirectory(ros2_geomagic_gl)
-endif()
