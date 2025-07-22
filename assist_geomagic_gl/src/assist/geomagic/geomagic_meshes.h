@@ -29,13 +29,13 @@ struct GeomagicMeshes {
     }
 
     static constexpr unsigned getMeshPositionSize(int i) {
-        constexpr unsigned n_positions[7] = { GeomagicModel_Mesh0::npositions,
-                                              GeomagicModel_Mesh1::npositions,
-                                              GeomagicModel_Mesh2::npositions,
-                                              GeomagicModel_Mesh3::npositions,
-                                              GeomagicModel_Mesh4::npositions,
-                                              GeomagicModel_Mesh5::npositions,
-                                              GeomagicModel_Mesh6::npositions };
+        constexpr unsigned n_positions[7] = { sizeof(GeomagicModel_Mesh0::position)/sizeof(double),
+                                              sizeof(GeomagicModel_Mesh1::position)/sizeof(double),
+                                              sizeof(GeomagicModel_Mesh2::position)/sizeof(double),
+                                              sizeof(GeomagicModel_Mesh3::position)/sizeof(double),
+                                              sizeof(GeomagicModel_Mesh4::position)/sizeof(double),
+                                              sizeof(GeomagicModel_Mesh5::position)/sizeof(double),
+                                              sizeof(GeomagicModel_Mesh6::position)/sizeof(double) };
 
         return n_positions[i];
     }
@@ -53,13 +53,13 @@ struct GeomagicMeshes {
     }
 
     static constexpr unsigned getMeshTriangleSize(int i) {
-        constexpr unsigned n_triangles[7] = { GeomagicModel_Mesh0::ntriangles,
-                                              GeomagicModel_Mesh1::ntriangles,
-                                              GeomagicModel_Mesh2::ntriangles,
-                                              GeomagicModel_Mesh3::ntriangles,
-                                              GeomagicModel_Mesh4::ntriangles,
-                                              GeomagicModel_Mesh5::ntriangles,
-                                              GeomagicModel_Mesh6::ntriangles };
+        constexpr unsigned n_triangles[7] = { sizeof(GeomagicModel_Mesh0::triangles)/sizeof(unsigned),
+                                              sizeof(GeomagicModel_Mesh1::triangles)/sizeof(unsigned),
+                                              sizeof(GeomagicModel_Mesh2::triangles)/sizeof(unsigned),
+                                              sizeof(GeomagicModel_Mesh3::triangles)/sizeof(unsigned),
+                                              sizeof(GeomagicModel_Mesh4::triangles)/sizeof(unsigned),
+                                              sizeof(GeomagicModel_Mesh5::triangles)/sizeof(unsigned),
+                                              sizeof(GeomagicModel_Mesh6::triangles)/sizeof(unsigned) };
 
         return n_triangles[i];
     }

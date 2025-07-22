@@ -1,8 +1,9 @@
 #pragma once
 
-#include <assist/robot/RobotModel.h>
-#include <assist/geomagic/geomagic_model.h>
+#include <climits>
 #include <assist/geomagic/wrapper.h>
+#include <assist/geomagic/GeomagicForceFeedback.h>
+#include <assist/geomagic/geomagic_model.h>
 #include <assist/core/model/nodes/TaskNode.h>
 
 namespace assist::geomagic {
@@ -20,6 +21,7 @@ public:
     Params<double> d_scale;
     Params<Joint> d_joints;
 
+    DataLinkIn<GeomagicForceFeedback> d_force_feedback;
     DataOut<Rigid> d_position;
     DataOut<bool> d_button1;
     DataOut<bool> d_button2;
@@ -30,6 +32,7 @@ public:
     , d_orientationTool(initParams(&d_orientationTool, Quat(), "orientationTool", "Orientation Tool"))
     , d_scale(initParams(&d_scale, 1.0, "scale", "Scale "))
     , d_joints(initParams(&d_joints, Joint(), "joint", "Out joints"))
+    , d_force_feedback(initLink(&d_force_feedback, "force_feedback", "Link to ForceFeedback"))
     , d_position(initDataOut(&d_position, Rigid(), "position", "Out position"))
     , d_button1(initDataOut(&d_button1, "button1", "Button 1"))
     , d_button2(initDataOut(&d_button2, "button2", "Button 1"))

@@ -3,7 +3,7 @@
 #include <assist/gl/visual/VisualModel.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/gl/GLContext.h>
-#include <assist/geomagic/Geomagic_driver.h>
+#include <assist/geomagic/GeomagicDriver.h>
 #include <assist/geomagic/geomagic_meshes.h>
 #include <assist/core/type/Mat.h>
 
@@ -50,6 +50,8 @@ public:
         Geomagic_Driver * robot = getThis();
         glPushMatrix();
 
+        computeNormals();
+
         core::Mat<4,4, GLdouble> M;
         robot->d_positionBase.getValue().writeOpenGlMatrix((double*) M.ptr());
         glMultMatrixd((double*) M.ptr());
@@ -60,7 +62,26 @@ public:
         //change the initial frame of the omni
         glMultMatrixd((double*) initialTransform.ptr());
 
-        drawGeomagic(robot);
+        glEnable(GL_LIGHTING);
+
+        Vec4f ambient = d_ambient.getValue();
+        Vec4f diffuse = d_diffuse.getValue();
+        Vec4f specular = d_specular.getValue();
+        Vec4f emissive = d_emissive.getValue();
+        float shininess = d_shininess.getValue();
+
+        glMaterialfv (GL_FRONT_AND_BACK, GL_AMBIENT, ambient.data());
+        glMaterialfv (GL_FRONT_AND_BACK, GL_DIFFUSE, diffuse.data());
+        glMaterialfv (GL_FRONT_AND_BACK, GL_SPECULAR, specular.data());
+        glMaterialfv (GL_FRONT_AND_BACK, GL_EMISSION, emissive.data());
+        glMaterialf (GL_FRONT_AND_BACK, GL_SHININESS, shininess);
+
+        for (unsigned i=0;i<GeomagicMeshes::size();i++) {
+            drawPart(i);
+            GeomagicModel::getMatrix(M,i,robot->d_joints.getValue()[i]);
+            glMultTransposeMatrixd((double*) M.ptr());
+        }
+        drawPart(6);
 
         glPopMatrix();
 
@@ -84,32 +105,15 @@ public:
         glEnd();
     }
 
-    void drawGeomagic(Geomagic_Driver * robot) {
-        computeNormals();
+    void drawPart(unsigned i) {
+        const double * positions = GeomagicMeshes::getMeshPositions(i);
+        const unsigned * triangles = GeomagicMeshes::getMeshTriangles(i);
+        const double * normals = (const double*) m_normals[i].data();
 
-        glEnable(GL_LIGHTING);
+        glVertexPointer(3, GL_DOUBLE, 0, positions);
+        glNormalPointer(GL_DOUBLE, 0, normals);
+        glDrawElements(GL_TRIANGLES, GeomagicMeshes::getMeshTriangleSize(i), GL_UNSIGNED_INT, triangles);
 
-        Vec4f ambient = d_ambient.getValue();
-        Vec4f diffuse = d_diffuse.getValue();
-        Vec4f specular = d_specular.getValue();
-        Vec4f emissive = d_emissive.getValue();
-        float shininess = d_shininess.getValue();
-
-        glMaterialfv (GL_FRONT_AND_BACK, GL_AMBIENT, ambient.data());
-        glMaterialfv (GL_FRONT_AND_BACK, GL_DIFFUSE, diffuse.data());
-        glMaterialfv (GL_FRONT_AND_BACK, GL_SPECULAR, specular.data());
-        glMaterialfv (GL_FRONT_AND_BACK, GL_EMISSION, emissive.data());
-        glMaterialf (GL_FRONT_AND_BACK, GL_SHININESS, shininess);
-
-        for (unsigned i=0;i<GeomagicMeshes::size();i++) {
-            const double * positions = GeomagicMeshes::getMeshPositions(i);
-            const unsigned * triangles = GeomagicMeshes::getMeshTriangles(i);
-            const double * normals = (const double*) m_normals[i].data();
-
-            glVertexPointer(3, GL_DOUBLE, 0, positions);
-            glNormalPointer(GL_DOUBLE, 0, normals);
-            glDrawElements(GL_TRIANGLES, GeomagicMeshes::getMeshTriangleSize(i), GL_UNSIGNED_INT, triangles);
-        }
     }
 
     void computeNormals() {

@@ -1,4 +1,4 @@
-#include <assist/geomagic/Geomagic_driver.h>
+#include <assist/geomagic/GeomagicDriver.h>
 #include <assist/core/ObjectFactory.h>
 
 namespace assist::geomagic {
