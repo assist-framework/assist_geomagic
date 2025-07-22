@@ -11,6 +11,8 @@ template<class DataTypes>
 class AssistForceFeedback : public assist::sofaplugin::AssistSofaObject<sofa::component::haptics::LCPForceFeedback<DataTypes> > {
 public:
 
+    typedef sofa::component::haptics::LCPForceFeedback<DataTypes> PARENT;
+
     class SofaForceFeedback : public GeomagicForceFeedback {
     public:
 
@@ -25,6 +27,8 @@ public:
     };
 
     DataOut<SofaForceFeedback> d_accessor;
+
+    SOFA_CLASS(SOFA_TEMPLATE(AssistForceFeedback,DataTypes),SOFA_TEMPLATE(assist::sofaplugin::AssistSofaObject,PARENT));
 
     AssistForceFeedback()
     : d_accessor(this->initDataOut(&d_accessor, SofaForceFeedback(this), "forceFeedback","Force Feedback"))

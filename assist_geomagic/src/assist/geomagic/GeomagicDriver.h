@@ -37,8 +37,7 @@ public:
     , d_button1(initDataOut(&d_button1, "button1", "Button 1"))
     , d_button2(initDataOut(&d_button2, "button2", "Button 1"))
     {
-        m_hStateHandle = HD_INVALID_HANDLE;
-        assist::core::helper::Scheduler::addScheduler(this,"geomagic",[this](){ haptic_loop(); },0);
+        m_hStateHandle = HD_INVALID_HANDLE;        
     }
 
     virtual ~Geomagic_Driver() {
@@ -79,6 +78,7 @@ public:
         }
 
         updatePositionData();
+        assist::core::helper::Scheduler::addScheduler(this,"geomagic",[this](){ haptic_loop(); },0);
     }
 
     static HDCallbackCode copyDeviceDataCallback(void * pUserData)

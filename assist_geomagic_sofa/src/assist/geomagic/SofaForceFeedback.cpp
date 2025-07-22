@@ -5,7 +5,7 @@
 namespace assist::geomagic {
 
 int assistFFBClass = sofa::core::RegisterObject("AssistForceFeedback")
-.add<AssistForceFeedback<sofa::defaulttype::Rigid3Types>>()
+.add<AssistForceFeedback<sofa::defaulttype::Rigid3Types>>(true)
 ;
 
 }

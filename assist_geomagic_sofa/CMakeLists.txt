@@ -30,5 +30,4 @@ target_link_libraries(${PROJECT_NAME}
 assist_create_autoload(${PROJECT_NAME}
     assist_geomagic
     assist_sofa
-    Sofa.Component.Haptics
 )
