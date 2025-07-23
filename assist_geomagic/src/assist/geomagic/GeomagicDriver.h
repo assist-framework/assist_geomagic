@@ -20,6 +20,7 @@ public:
     Params<Quat> d_orientationTool;
     Params<double> d_scale;
     Params<Joint> d_joints;
+    Params<double> d_forceScale;
 
     DataLinkIn<GeomagicForceFeedback> d_force_feedback;
     DataOut<Rigid> d_position;
@@ -32,6 +33,7 @@ public:
     , d_orientationTool(initParams(&d_orientationTool, Quat(), "orientationTool", "Orientation Tool"))
     , d_scale(initParams(&d_scale, 1.0, "scale", "Scale "))
     , d_joints(initParams(&d_joints, Joint(), "joint", "Out joints"))
+    , d_forceScale(initParams(&d_forceScale, 1.0, "forceScale", "Force scale"))
     , d_force_feedback(initLink(&d_force_feedback, "force_feedback", "Link to ForceFeedback"))
     , d_position(initDataOut(&d_position, Rigid(), "position", "Out position"))
     , d_button1(initDataOut(&d_button1, "button1", "Button 1"))
@@ -115,20 +117,22 @@ public:
         hdGetDoublev(HD_CURRENT_JOINT_ANGLES,driver->m_omniData.angle1);
         hdGetDoublev(HD_CURRENT_GIMBAL_ANGLES,driver->m_omniData.angle2);
 
-//        if (driver->m_forceFeedback) {
-//            Vector3 currentForce;
-//            Vector3 pos(driver->m_omniData.transform[12+0]*0.1,driver->m_omniData.transform[12+1]*0.1,driver->m_omniData.transform[12+2]*0.1);
-//            Vector3 pos_in_world = driver->d_positionBase.getValue() + driver->d_orientationBase.getValue().rotate(pos*driver->d_scale.getValue());
-//            driver->m_forceFeedback->computeForce(pos_in_world[0],pos_in_world[1],pos_in_world[2], 0, 0, 0, 0, currentForce[0], currentForce[1], currentForce[2]);
-//            Vector3 force_in_omni = driver->d_orientationBase.getValue().inverseRotate(currentForce)  * driver->d_forceScale.getValue();
+        if (driver->d_force_feedback.isConnected()) {
+            Vector3 currentForce;
+            Vector3 pos(driver->m_omniData.transform[12+0]*0.1,driver->m_omniData.transform[12+1]*0.1,driver->m_omniData.transform[12+2]*0.1);
+            Vector3 pos_in_world = driver->d_positionBase.getValue().getCenter() + driver->d_positionBase.getValue().getOrientation().rotate(pos*driver->d_scale.getValue());
 
-//            double omni_force[3];
-//            omni_force[0] = force_in_omni[0];
-//            omni_force[1] = force_in_omni[1];
-//            omni_force[2] = force_in_omni[2];
+            driver->d_force_feedback.getValue().computeForce(pos_in_world, Quat(0, 0, 0, 1), currentForce);
 
-//            hdSetDoublev(HD_CURRENT_FORCE, omni_force);
-//        }
+            Vector3 force_in_omni = driver->d_positionBase.getValue().getOrientation().inverseRotate(currentForce)  * driver->d_forceScale.getValue();
+
+            double omni_force[3];
+            omni_force[0] = force_in_omni[0];
+            omni_force[1] = force_in_omni[1];
+            omni_force[2] = force_in_omni[2];
+
+            hdSetDoublev(HD_CURRENT_FORCE, omni_force);
+        }
 
         hdEndFrame(driver->m_hHD);
 //        semaphore.post();

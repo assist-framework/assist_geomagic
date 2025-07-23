@@ -1,5 +1,5 @@
 #include <assist/core/ObjectFactory.h>
-#include <assist/geomagic/SofaForceFeedback.h>
+#include <assist/geomagic/AssistForceFeedback.h>
 #include <assist/sofaplugin/SofaFactory.h>
 
 namespace assist::geomagic {
