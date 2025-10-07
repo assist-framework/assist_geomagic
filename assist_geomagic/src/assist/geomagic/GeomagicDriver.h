@@ -28,30 +28,6 @@ public:
     DataOut<bool> d_button1;
     DataOut<bool> d_button2;
 
-    struct KalmanFilter {
-        double q;  // Process noise covariance
-        double r;  // Measurement noise covariance
-        double x;  // Value
-        double p;  // Estimation error covariance
-        double k;  // Kalman gain
-
-        KalmanFilter(double q_, double r_, double initial_value = 0.0)
-            : q(q_), r(r_), x(initial_value), p(1.0), k(0.0) {}
-
-        double update(double measurement) {
-            // Prediction update
-            p += q;
-
-            // Measurement update
-            k = p / (p + r);
-            x += k * (measurement - x);
-            p *= (1 - k);
-
-            return x;
-        }
-    };
-
-
     Geomagic_Driver()
     : d_device(_init(std::string("Default Device"), "device", "Device name"))
     , d_positionBase(_init(Rigid(), "positionBase", "Position Base"))
@@ -64,9 +40,6 @@ public:
     , d_position(_init(Rigid(), "position", "Out position"))
     , d_button1(_init("button1", "Button 1"))
     , d_button2(_init("button2", "Button 1"))
-    , kfX(0.01, 0.1)
-    , kfY(0.01, 0.1)
-    , kfZ(0.01, 0.1)
     {
         m_hStateHandle = HD_INVALID_HANDLE;
 
@@ -157,13 +130,6 @@ public:
 
             Vector3 force_in_omni = driver->d_positionBase.getValue().getOrientation().inverseRotate(currentForce)  * driver->d_forceScale.getValue();
 
-
-            // Après ton calcul de force_in_omni
-//            Vector3 filteredForce;
-            force_in_omni[0] = driver->kfX.update(force_in_omni[0]);
-            force_in_omni[1] = driver->kfY.update(force_in_omni[1]);
-            force_in_omni[2] = driver->kfZ.update(force_in_omni[2]);
-
             double m = driver->d_max_DeviceForce.getValue();
             if (m>0.0) {
                 //Normalize force is it's too strong
@@ -240,9 +206,6 @@ public:
 private:
     HHD m_hHD;
     HDSchedulerHandle m_hStateHandle;
-    KalmanFilter kfX;
-    KalmanFilter kfY;
-    KalmanFilter kfZ;
 
     //These data are written by the omni they cnnot be accessed in the simulation loop
     struct OmniData
