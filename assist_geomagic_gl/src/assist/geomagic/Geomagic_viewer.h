@@ -39,8 +39,9 @@ public:
     Params<Vec4f> d_emissive;
     Params<float> d_shininess;
 
-    GeomagicViewer()
-    : d_ambient(initParams(&d_ambient,Vec4f(0.1f,0.1f,0.1f,1.0f), "ambient","ambiant mtl"))
+    GeomagicViewer(Geomagic_Driver * p,BaseVisualModel * parent)
+    : gl::VisualModel<Geomagic_Driver>(p,parent)
+    , d_ambient(initParams(&d_ambient,Vec4f(0.1f,0.1f,0.1f,1.0f), "ambient","ambiant mtl"))
     , d_diffuse(initParams(&d_diffuse,Vec4f(0.8f,0.8f,0.8f,1.0f), "diffuse","diffuse mtl"))
     , d_specular(initParams(&d_specular,Vec4f(0.1f,0.1f,0.1f,1.0f), "specular","specular mtl"))
     , d_emissive(initParams(&d_emissive,Vec4f(0.1f,0.1f,0.1f,1.0f), "emissive","emissive mtl"))

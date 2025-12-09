@@ -9,7 +9,8 @@
 namespace assist::geomagic {
 
 template<class DataTypes>
-class AssistForceFeedback : public assist::sofaplugin::AssistSofaObject<sofa::component::haptics::LCPForceFeedback<DataTypes> > {
+class AssistForceFeedback : public assist::sofaplugin::AssistSofaObject<sofa::component::haptics::LCPForceFeedback<DataTypes> >,
+                            public core::TaskPolicy<> {
 public:
 
     typedef typename DataTypes::VecCoord VecCoord;

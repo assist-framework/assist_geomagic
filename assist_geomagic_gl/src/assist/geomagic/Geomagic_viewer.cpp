@@ -4,6 +4,6 @@
 namespace assist::geomagic {
 
 int visual_Geomagic = assist::gl::VisualFactory::RegisterClass()
-.add_gl<Geomagic_Driver, GeomagicViewer >();
+.add_gl<GeomagicViewer>();
 
 }
