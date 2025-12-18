@@ -47,7 +47,7 @@ public:
     , d_emissive(initParams(&d_emissive,Vec4f(0.1f,0.1f,0.1f,1.0f), "emissive","emissive mtl"))
     , d_shininess(initParams(&d_shininess,45.0f, "shininess","shininess mtl")) {}
 
-    void draw(const gl::DisplayFlag * ) override {
+    void draw(gl::VisualFlags * ) override {
         Geomagic_Driver * robot = getThis();
         glPushMatrix();
 
