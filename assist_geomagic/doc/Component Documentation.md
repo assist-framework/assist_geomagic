@@ -1,10 +1,10 @@
 <p>This page is generated automatically.</p><p>Here you can find all the components listed in the factory for the plugin <strong>assist_geomagic</strong>.</p>
 
- + \ref ComponentassistgeomagicGeomagic_Driver
-
  + \ref ComponentassistgeomagicKalmanForceFeedback
 
  + \ref ComponentassistgeomagicKalmanForceFeedback3D
+
+ + \ref ComponentassistgeomagicGeomagic_Driver
 
 
 \defgroup Component Component
