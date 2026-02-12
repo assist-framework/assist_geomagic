@@ -37,7 +37,7 @@ public:
     SOFA_CLASS(SOFA_TEMPLATE(AssistForceFeedback,DataTypes),SOFA_TEMPLATE(assist::sofaplugin::AssistSofaObject,PARENT));
 
     AssistForceFeedback()
-    : d_accessor(this->initDataOut(&d_accessor, SofaForceFeedback(this), "forceFeedback","Force Feedback"))
+    : d_accessor(_init(SofaForceFeedback(this), "forceFeedback","Force Feedback"))
     {}
 
     inline void assist_computeForce_wrapper(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) {
