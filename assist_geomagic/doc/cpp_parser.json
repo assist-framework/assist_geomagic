@@ -1,409 +1,315 @@
 {
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicDriver.cpp": {
-        "factory": {
-            "add_task": {
-                "Geomagic_Driver": {
-                    "docs": [
-                        "Geomagic_driver"
-                    ]
-                }
-            },
-            "before_call": "int Geomagic_driverClass = assist::core::RegisterObject()\n"
-        },
-        "file_timestamp": 1763970573,
-        "include_path": "assist/geomagic/GeomagicDriver.cpp",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicDriver.h": {
-        "classes": {
-            "Geomagic_Driver": {
-                "bases": [
-                    "core::TaskNode"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_device(_init(std::string(\"Default Device\"), \"device\", \"Device name\"))",
-                            "d_positionBase(_init(Rigid(), \"positionBase\", \"Position Base\"))",
-                            "d_orientationTool(_init(Quat(), \"orientationTool\", \"Orientation Tool\"))",
-                            "d_scale(_init(1.0, \"scale\", \"Scale \"))",
-                            "d_joints(_init(Joint(), \"joint\", \"Out joints\"))",
-                            "d_forceScale(_init(1.0, \"forceScale\", \"Force scale\"))",
-                            "d_max_DeviceForce(_init(0.0,\"max_device_force\", \"Maximum force applied on device\"))",
-                            "d_force_feedback(_init(\"force_feedback\", \"Link to ForceFeedback\"))",
-                            "d_position(_init(Rigid(), \"position\", \"Out position\"))",
-                            "d_button1(_init(\"button1\", \"Button 1\"))",
-                            "d_button2(_init(\"button2\", \"Button 1\"))"
+    "dependencies": "assist_core",
+    "module": "assist_geomagic",
+    "sources": {
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicDriver.cpp": {
+            "factory": {
+                "add_task": {
+                    "Geomagic_Driver": {
+                        "docs": [
+                            "Geomagic_driver"
                         ]
                     }
-                ],
-                "members": {
-                    "buttonState": {
-                        "type": "int"
-                    },
-                    "d_button1": {
-                        "type": "DataOut<bool>"
-                    },
-                    "d_button2": {
-                        "type": "DataOut<bool>"
-                    },
-                    "d_device": {
-                        "type": "Params<std::string>"
-                    },
-                    "d_forceScale": {
-                        "type": "Params<double>"
-                    },
-                    "d_force_feedback": {
-                        "type": "DataLinkIn<GeomagicForceFeedback>"
-                    },
-                    "d_joints": {
-                        "type": "Params<Joint>"
-                    },
-                    "d_max_DeviceForce": {
-                        "type": "Params<double>"
-                    },
-                    "d_orientationTool": {
-                        "type": "Params<Quat>"
-                    },
-                    "d_position": {
-                        "type": "DataOut<Rigid>"
-                    },
-                    "d_positionBase": {
-                        "type": "Params<Rigid>"
-                    },
-                    "d_scale": {
-                        "type": "Params<double>"
-                    },
-                    "m_hHD": {
-                        "type": "HHD"
-                    },
-                    "m_hStateHandle": {
-                        "type": "HDSchedulerHandle"
-                    },
-                    "m_omniData": {
-                        "type": "OmniData"
-                    },
-                    "m_simuData": {
-                        "type": "OmniData"
-                    }
-                },
-                "methods": [
-                    "Geomagic_Driver()",
-                    "~Geomagic_Driver()",
-                    "void init()",
-                    "HDCallbackCode copyDeviceDataCallback(void * pUserData)",
-                    "HDCallbackCode stateCallback(void * userData)",
-                    "Joint & getJoints() const",
-                    "void haptic_loop()",
-                    "void updatePositionData()"
-                ],
-                "namespace": "assist::geomagic"
+                }
             },
-            "OmniData": {
-                "internal-class": "Geomagic_Driver",
-                "members": {
-                    "buttonState": {
-                        "type": "int"
-                    }
+            "file_timestamp": 1763970573,
+            "include_path": "assist/geomagic/GeomagicDriver.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicDriver.h": {
+            "classes": {
+                "Geomagic_Driver": {
+                    "bases": [
+                        "core::TaskNode"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_device(_init(std::string(\"Default Device\"), \"device\", \"Device name\"))",
+                                "d_positionBase(_init(Rigid(), \"positionBase\", \"Position Base\"))",
+                                "d_orientationTool(_init(Quat(), \"orientationTool\", \"Orientation Tool\"))",
+                                "d_scale(_init(1.0, \"scale\", \"Scale \"))",
+                                "d_joints(_init(Joint(), \"joint\", \"Out joints\"))",
+                                "d_forceScale(_init(1.0, \"forceScale\", \"Force scale\"))",
+                                "d_max_DeviceForce(_init(0.0,\"max_device_force\", \"Maximum force applied on device\"))",
+                                "d_force_feedback(_init(\"force_feedback\", \"Link to ForceFeedback\"))",
+                                "d_position(_init(Rigid(), \"position\", \"Out position\"))",
+                                "d_button1(_init(\"button1\", \"Button 1\"))",
+                                "d_button2(_init(\"button2\", \"Button 1\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "buttonState": "int",
+                        "d_button1": "DataOut<bool>",
+                        "d_button2": "DataOut<bool>",
+                        "d_device": "Params<std::string>",
+                        "d_forceScale": "Params<double>",
+                        "d_force_feedback": "DataLinkIn<GeomagicForceFeedback>",
+                        "d_joints": "Params<Joint>",
+                        "d_max_DeviceForce": "Params<double>",
+                        "d_orientationTool": "Params<Quat>",
+                        "d_position": "DataOut<Rigid>",
+                        "d_positionBase": "Params<Rigid>",
+                        "d_scale": "Params<double>",
+                        "m_hHD": "HHD",
+                        "m_hStateHandle": "HDSchedulerHandle",
+                        "m_omniData": "OmniData",
+                        "m_simuData": "OmniData"
+                    },
+                    "methods": [
+                        "Geomagic_Driver()",
+                        "~Geomagic_Driver()",
+                        "void init()",
+                        "HDCallbackCode copyDeviceDataCallback(void * pUserData)",
+                        "HDCallbackCode stateCallback(void * userData)",
+                        "Joint & getJoints() const",
+                        "void haptic_loop()",
+                        "void updatePositionData()"
+                    ],
+                    "namespace": "assist::geomagic"
                 },
-                "namespace": "assist::geomagic"
-            }
+                "OmniData": {
+                    "internal-class": "Geomagic_Driver",
+                    "members": {
+                        "buttonState": "int"
+                    },
+                    "namespace": "assist::geomagic"
+                }
+            },
+            "file_timestamp": 1759907547,
+            "include_path": "assist/geomagic/GeomagicDriver.h"
         },
-        "file_timestamp": 1759907547,
-        "include_path": "assist/geomagic/GeomagicDriver.h",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicForceFeedback.h": {
-        "classes": {
-            "GeomagicForceFeedback": {
-                "methods": [
-                    "std::istream & operator >> ( std::istream& in, GeomagicForceFeedback & )",
-                    "std::ostream & operator << (std::ostream& out, const GeomagicForceFeedback & )"
-                ],
-                "namespace": "assist::geomagic"
-            }
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicForceFeedback.h": {
+            "classes": {
+                "GeomagicForceFeedback": {
+                    "methods": [
+                        "std::istream & operator >> ( std::istream& in, GeomagicForceFeedback & )",
+                        "std::ostream & operator << (std::ostream& out, const GeomagicForceFeedback & )"
+                    ],
+                    "namespace": "assist::geomagic"
+                }
+            },
+            "file_timestamp": 1753280873,
+            "include_path": "assist/geomagic/GeomagicForceFeedback.h"
         },
-        "file_timestamp": 1753280873,
-        "include_path": "assist/geomagic/GeomagicForceFeedback.h",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicWrapper.cpp": {
-        "file_timestamp": 1753193663,
-        "include_path": "assist/geomagic/GeomagicWrapper.cpp",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/KalmanForceFeedback.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicWrapper.cpp": {
+            "file_timestamp": 1753193663,
+            "include_path": "assist/geomagic/GeomagicWrapper.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/KalmanForceFeedback.cpp": {
+            "factory": {
+                "add_task": {
+                    "KalmanForceFeedback": {
+                        "docs": [
+                            "KalmanForceFeedback"
+                        ]
+                    },
+                    "KalmanForceFeedback3D": {
+                        "docs": [
+                            "KalmanForceFeedback3D"
+                        ]
+                    }
+                }
+            },
+            "file_timestamp": 1763970573,
+            "include_path": "assist/geomagic/KalmanForceFeedback.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/KalmanForceFeedback.h": {
+            "classes": {
+                "BaseKalmanFilter": {
+                    "bases": [
+                        "core::TaskNode",
+                        "GeomagicForceFeedback"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_kalman(k)"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_force_feedback(_init(\"force_feedback\", \"Link to ForceFeedback\"))",
+                                "d_filter_feedback(_init(KalmanAccessor(this), \"kalman_feedback\",\"Link to ForceFeedback\"))",
+                                "d_activate(_init(true, \"activated\",\"Activate / deactivate the filter\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_activate": "Params<bool>",
+                        "d_filter_feedback": "DataOut<KalmanAccessor>",
+                        "d_force_feedback": "DataLinkIn<GeomagicForceFeedback>"
+                    },
+                    "methods": [
+                        "KalmanAccessor(BaseKalmanFilter * k)",
+                        "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const",
+                        "BaseKalmanFilter()"
+                    ],
+                    "namespace": "assist::geomagic"
+                },
+                "Kalman3D": {
+                    "internal-class": "KalmanForceFeedback3D",
+                    "members": {
+                        "P": "Mat3",
+                        "Q": "Mat3",
+                        "R": "Mat3",
+                        "enabled": "bool",
+                        "x": "Vec3"
+                    },
+                    "methods": [
+                        "Kalman3D()",
+                        "void setProcessCov(const Mat3 &Q_)",
+                        "void setMeasureCov(const Mat3 &R_)",
+                        "void setStateCov(const Mat3 &P_)",
+                        "void setState(const Vec3 &x0)",
+                        "void setEnabled(bool e)",
+                        "Vec3 update(const Vec3 &z)"
+                    ],
+                    "namespace": "assist::geomagic"
+                },
+                "KalmanAccessor": {
+                    "bases": [
+                        "GeomagicForceFeedback"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_kalman(k)"
+                            ]
+                        }
+                    ],
+                    "internal-class": "BaseKalmanFilter",
+                    "methods": [
+                        "KalmanAccessor(BaseKalmanFilter * k)",
+                        "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const"
+                    ],
+                    "namespace": "assist::geomagic"
+                },
+                "KalmanFilter": {
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "q(q_)",
+                                "r(r_)",
+                                "x(initial_value)",
+                                "p(1.0)",
+                                "k(0.0)"
+                            ]
+                        }
+                    ],
+                    "internal-class": "KalmanForceFeedback",
+                    "members": {
+                        "k": "double",
+                        "p": "double",
+                        "q": "double",
+                        "r": "double",
+                        "x": "double"
+                    },
+                    "methods": [
+                        "KalmanFilter(double q_, double r_, double initial_value = 0.0)",
+                        "double update(double measurement)"
+                    ],
+                    "namespace": "assist::geomagic"
+                },
                 "KalmanForceFeedback": {
-                    "docs": [
-                        "KalmanForceFeedback"
-                    ]
+                    "bases": [
+                        "BaseKalmanFilter"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "kfX(0.01, 0.1)",
+                                "kfY(0.01, 0.1)",
+                                "kfZ(0.01, 0.1)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "k": "double",
+                        "kfX": "KalmanFilter",
+                        "kfY": "KalmanFilter",
+                        "kfZ": "KalmanFilter",
+                        "p": "double",
+                        "q": "double",
+                        "r": "double",
+                        "x": "double"
+                    },
+                    "methods": [
+                        "KalmanFilter(double q_, double r_, double initial_value = 0.0)",
+                        "double update(double measurement)",
+                        "KalmanForceFeedback()",
+                        "void applyFilter(Vec3d & f)"
+                    ],
+                    "namespace": "assist::geomagic"
                 },
                 "KalmanForceFeedback3D": {
-                    "docs": [
-                        "KalmanForceFeedback3D"
-                    ]
+                    "bases": [
+                        "BaseKalmanFilter"
+                    ],
+                    "members": {
+                        "P": "Mat3",
+                        "Q": "Mat3",
+                        "R": "Mat3",
+                        "enabled": "bool",
+                        "kf3d": "Kalman3D",
+                        "x": "Vec3"
+                    },
+                    "methods": [
+                        "Mat3 mat3_identity()",
+                        "Mat3 mat3_add(const Mat3 &A, const Mat3 &B)",
+                        "Mat3 mat3_sub(const Mat3 &A, const Mat3 &B)",
+                        "Mat3 mat3_mul(const Mat3 &A, const Mat3 &B)",
+                        "Vec3 mat3_vec_mul(const Mat3 &A, const Vec3 &v)",
+                        "Mat3 mat3_inverse(const Mat3 &m, double eps = 1e-12)",
+                        "Mat3 mat3_transpose(const Mat3 &A)",
+                        "Mat3 mat3_scale(const Mat3 &A, double s)",
+                        "Mat3 mat3_I_minus(const Mat3 &K)",
+                        "Kalman3D()",
+                        "void setProcessCov(const Mat3 &Q_)",
+                        "void setMeasureCov(const Mat3 &R_)",
+                        "void setStateCov(const Mat3 &P_)",
+                        "void setState(const Vec3 &x0)",
+                        "void setEnabled(bool e)",
+                        "Vec3 update(const Vec3 &z)",
+                        "KalmanForceFeedback3D()",
+                        "void applyFilter(Vec3d & f) override"
+                    ],
+                    "namespace": "assist::geomagic"
                 }
             },
-            "before_call": "int KalmanForceFeedbackClass = assist::core::RegisterObject()\n"
+            "file_timestamp": 1759907547,
+            "include_path": "assist/geomagic/KalmanForceFeedback.h"
         },
-        "file_timestamp": 1763970573,
-        "include_path": "assist/geomagic/KalmanForceFeedback.cpp",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/KalmanForceFeedback.h": {
-        "classes": {
-            "BaseKalmanFilter": {
-                "bases": [
-                    "core::TaskNode",
-                    "GeomagicForceFeedback"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_kalman(k)"
-                        ]
-                    },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_force_feedback(_init(\"force_feedback\", \"Link to ForceFeedback\"))",
-                            "d_filter_feedback(_init(KalmanAccessor(this), \"kalman_feedback\",\"Link to ForceFeedback\"))",
-                            "d_activate(_init(true, \"activated\",\"Activate / deactivate the filter\"))"
-                        ]
-                    }
-                ],
-                "members": {
-                    "d_activate": {
-                        "type": "Params<bool>"
-                    },
-                    "d_filter_feedback": {
-                        "type": "DataOut<KalmanAccessor>"
-                    },
-                    "d_force_feedback": {
-                        "type": "DataLinkIn<GeomagicForceFeedback>"
-                    }
-                },
-                "methods": [
-                    "KalmanAccessor(BaseKalmanFilter * k)",
-                    "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const",
-                    "BaseKalmanFilter()"
-                ],
-                "namespace": "assist::geomagic"
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/geomagic_model.h": {
+            "classes": {
+                "GeomagicModel": {
+                    "methods": [
+                        "unsigned size()",
+                        "bool isModified()",
+                        "double getTheta(int i)",
+                        "double getAlpha(int i)",
+                        "double getOffset(int i)",
+                        "double getLength(int i)",
+                        "double getMinValues(int i)",
+                        "double getMaxValues(int i)",
+                        "Rigid getInitialTransform()",
+                        "void getMatrix(core::Mat<4,4, double> & M1, int index, double teta)"
+                    ],
+                    "namespace": "assist::geomagic"
+                }
             },
-            "Kalman3D": {
-                "internal-class": "KalmanForceFeedback3D",
-                "members": {
-                    "P": {
-                        "type": "Mat3"
-                    },
-                    "Q": {
-                        "type": "Mat3"
-                    },
-                    "R": {
-                        "type": "Mat3"
-                    },
-                    "enabled": {
-                        "type": "bool"
-                    },
-                    "x": {
-                        "type": "Vec3"
-                    }
-                },
-                "methods": [
-                    "Kalman3D()",
-                    "void setProcessCov(const Mat3 &Q_)",
-                    "void setMeasureCov(const Mat3 &R_)",
-                    "void setStateCov(const Mat3 &P_)",
-                    "void setState(const Vec3 &x0)",
-                    "void setEnabled(bool e)",
-                    "Vec3 update(const Vec3 &z)"
-                ],
-                "namespace": "assist::geomagic"
-            },
-            "KalmanAccessor": {
-                "bases": [
-                    "GeomagicForceFeedback"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_kalman(k)"
-                        ]
-                    }
-                ],
-                "internal-class": "BaseKalmanFilter",
-                "methods": [
-                    "KalmanAccessor(BaseKalmanFilter * k)",
-                    "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const"
-                ],
-                "namespace": "assist::geomagic"
-            },
-            "KalmanFilter": {
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "q(q_)",
-                            "r(r_)",
-                            "x(initial_value)",
-                            "p(1.0)",
-                            "k(0.0)"
-                        ]
-                    }
-                ],
-                "internal-class": "KalmanForceFeedback",
-                "members": {
-                    "k": {
-                        "type": "double"
-                    },
-                    "p": {
-                        "type": "double"
-                    },
-                    "q": {
-                        "type": "double"
-                    },
-                    "r": {
-                        "type": "double"
-                    },
-                    "x": {
-                        "type": "double"
-                    }
-                },
-                "methods": [
-                    "KalmanFilter(double q_, double r_, double initial_value = 0.0)",
-                    "double update(double measurement)"
-                ],
-                "namespace": "assist::geomagic"
-            },
-            "KalmanForceFeedback": {
-                "bases": [
-                    "BaseKalmanFilter"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "kfX(0.01, 0.1)",
-                            "kfY(0.01, 0.1)",
-                            "kfZ(0.01, 0.1)"
-                        ]
-                    }
-                ],
-                "members": {
-                    "k": {
-                        "type": "double"
-                    },
-                    "kfX": {
-                        "type": "KalmanFilter"
-                    },
-                    "kfY": {
-                        "type": "KalmanFilter"
-                    },
-                    "kfZ": {
-                        "type": "KalmanFilter"
-                    },
-                    "p": {
-                        "type": "double"
-                    },
-                    "q": {
-                        "type": "double"
-                    },
-                    "r": {
-                        "type": "double"
-                    },
-                    "x": {
-                        "type": "double"
-                    }
-                },
-                "methods": [
-                    "KalmanFilter(double q_, double r_, double initial_value = 0.0)",
-                    "double update(double measurement)",
-                    "KalmanForceFeedback()",
-                    "void applyFilter(Vec3d & f)"
-                ],
-                "namespace": "assist::geomagic"
-            },
-            "KalmanForceFeedback3D": {
-                "bases": [
-                    "BaseKalmanFilter"
-                ],
-                "members": {
-                    "P": {
-                        "type": "Mat3"
-                    },
-                    "Q": {
-                        "type": "Mat3"
-                    },
-                    "R": {
-                        "type": "Mat3"
-                    },
-                    "enabled": {
-                        "type": "bool"
-                    },
-                    "kf3d": {
-                        "type": "Kalman3D"
-                    },
-                    "x": {
-                        "type": "Vec3"
-                    }
-                },
-                "methods": [
-                    "Mat3 mat3_identity()",
-                    "Mat3 mat3_add(const Mat3 &A, const Mat3 &B)",
-                    "Mat3 mat3_sub(const Mat3 &A, const Mat3 &B)",
-                    "Mat3 mat3_mul(const Mat3 &A, const Mat3 &B)",
-                    "Vec3 mat3_vec_mul(const Mat3 &A, const Vec3 &v)",
-                    "Mat3 mat3_inverse(const Mat3 &m, double eps = 1e-12)",
-                    "Mat3 mat3_transpose(const Mat3 &A)",
-                    "Mat3 mat3_scale(const Mat3 &A, double s)",
-                    "Mat3 mat3_I_minus(const Mat3 &K)",
-                    "Kalman3D()",
-                    "void setProcessCov(const Mat3 &Q_)",
-                    "void setMeasureCov(const Mat3 &R_)",
-                    "void setStateCov(const Mat3 &P_)",
-                    "void setState(const Vec3 &x0)",
-                    "void setEnabled(bool e)",
-                    "Vec3 update(const Vec3 &z)",
-                    "KalmanForceFeedback3D()",
-                    "void applyFilter(Vec3d & f) override"
-                ],
-                "namespace": "assist::geomagic"
-            }
+            "file_timestamp": 1753196800,
+            "include_path": "assist/geomagic/geomagic_model.h"
         },
-        "file_timestamp": 1759907547,
-        "include_path": "assist/geomagic/KalmanForceFeedback.h",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/geomagic_model.h": {
-        "classes": {
-            "GeomagicModel": {
-                "methods": [
-                    "unsigned size()",
-                    "bool isModified()",
-                    "double getTheta(int i)",
-                    "double getAlpha(int i)",
-                    "double getOffset(int i)",
-                    "double getLength(int i)",
-                    "double getMinValues(int i)",
-                    "double getMaxValues(int i)",
-                    "Rigid getInitialTransform()",
-                    "void getMatrix(core::Mat<4,4, double> & M1, int index, double teta)"
-                ],
-                "namespace": "assist::geomagic"
-            }
-        },
-        "file_timestamp": 1753196800,
-        "include_path": "assist/geomagic/geomagic_model.h",
-        "module": "assist_geomagic"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/wrapper.h": {
-        "file_timestamp": 1753187816,
-        "include_path": "assist/geomagic/wrapper.h",
-        "module": "assist_geomagic"
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/wrapper.h": {
+            "file_timestamp": 1753187816,
+            "include_path": "assist/geomagic/wrapper.h"
+        }
     }
 }

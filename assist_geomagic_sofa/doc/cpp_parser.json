@@ -1,66 +1,65 @@
 {
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_sofa/src/assist/geomagic/AssistForceFeedback.cpp": {
-        "factory": null,
-        "file_timestamp": 1771573480,
-        "include_path": "assist/geomagic/AssistForceFeedback.cpp",
-        "module": "assist_geomagic_sofa"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_sofa/src/assist/geomagic/AssistForceFeedback.h": {
-        "classes": {
-            "AssistForceFeedback": {
-                "bases": [
-                    "assist::sofaplugin::AssistSofaObject<sofa::component::haptics::LCPForceFeedback<DataTypes> >",
-                    "GeomagicForceFeedback"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_owner(o)"
-                        ]
-                    },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_accessor(_init(SofaForceFeedback(this), \"forceFeedback\",\"Force Feedback\"))"
-                        ]
-                    }
-                ],
-                "members": {
-                    "d_accessor": {
-                        "type": "DataOut<SofaForceFeedback>"
-                    }
-                },
-                "methods": [
-                    "SofaForceFeedback(AssistForceFeedback * o)",
-                    "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const override",
-                    "AssistForceFeedback()",
-                    "void assist_computeForce_wrapper(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f)"
-                ],
-                "namespace": "assist::geomagic"
-            },
-            "SofaForceFeedback": {
-                "bases": [
-                    "GeomagicForceFeedback"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_owner(o)"
-                        ]
-                    }
-                ],
-                "internal-class": "AssistForceFeedback",
-                "methods": [
-                    "SofaForceFeedback(AssistForceFeedback * o)",
-                    "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const override"
-                ],
-                "namespace": "assist::geomagic"
-            }
+    "dependencies": "assist_geomagic;assist_sofa;SofaSolvers;Sofa.Component.Haptics",
+    "module": "assist_geomagic_sofa",
+    "sources": {
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_sofa/src/assist/geomagic/AssistForceFeedback.cpp": {
+            "file_timestamp": 1771573480,
+            "include_path": "assist/geomagic/AssistForceFeedback.cpp"
         },
-        "file_timestamp": 1770911655,
-        "include_path": "assist/geomagic/AssistForceFeedback.h",
-        "module": "assist_geomagic_sofa"
+        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_sofa/src/assist/geomagic/AssistForceFeedback.h": {
+            "classes": {
+                "AssistForceFeedback": {
+                    "bases": [
+                        "assist::sofaplugin::AssistSofaObject<sofa::component::haptics::LCPForceFeedback<DataTypes> >",
+                        "GeomagicForceFeedback"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_owner(o)"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_accessor(_init(SofaForceFeedback(this), \"forceFeedback\",\"Force Feedback\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_accessor": "DataOut<SofaForceFeedback>"
+                    },
+                    "methods": [
+                        "SofaForceFeedback(AssistForceFeedback * o)",
+                        "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const override",
+                        "AssistForceFeedback()",
+                        "void assist_computeForce_wrapper(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f)"
+                    ],
+                    "namespace": "assist::geomagic"
+                },
+                "SofaForceFeedback": {
+                    "bases": [
+                        "GeomagicForceFeedback"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_owner(o)"
+                            ]
+                        }
+                    ],
+                    "internal-class": "AssistForceFeedback",
+                    "methods": [
+                        "SofaForceFeedback(AssistForceFeedback * o)",
+                        "void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const override"
+                    ],
+                    "namespace": "assist::geomagic"
+                }
+            },
+            "file_timestamp": 1770911655,
+            "include_path": "assist/geomagic/AssistForceFeedback.h"
+        }
     }
 }
