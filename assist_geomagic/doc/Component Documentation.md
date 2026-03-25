@@ -2,9 +2,9 @@
 
  + \ref ComponentassistgeomagicKalmanForceFeedback
 
- + \ref ComponentassistgeomagicKalmanForceFeedback3D
-
  + \ref ComponentassistgeomagicGeomagic_Driver
+
+ + \ref ComponentassistgeomagicKalmanForceFeedback3D
 
 
 \defgroup Component Component
@@ -26,7 +26,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>device</strong> (<em>std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> ></em>): Device name</li><li><strong>positionBase</strong> (<em>assist::core::Rigid<3, double></em>): Position Base</li><li><strong>orientationTool</strong> (<em>assist::core::Quater<double></em>): Orientation Tool</li><li><strong>scale</strong> (<em>double</em>): Scale </li><li><strong>joint</strong> (<em>assist::core::Vec<6, double></em>): Out joints</li><li><strong>forceScale</strong> (<em>double</em>): Force scale</li><li><strong>max_device_force</strong> (<em>double</em>): Maximum force applied on device</li></ul><h3>Input Links:</h3><ul><li><strong>force_feedback</strong>: Link to ForceFeedback</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>device</strong> (<em>std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> ></em>): Device name</li><li><strong>positionBase</strong> (<em>assist::core::Rigid<3, double></em>): Position Base</li><li><strong>orientationTool</strong> (<em>assist::core::Quater<double></em>): Orientation Tool</li><li><strong>scale</strong> (<em>double</em>): Scale </li><li><strong>joint</strong> (<em>assist::core::Vec<6, double></em>): Out joints</li><li><strong>forceScale</strong> (<em>double</em>): Force scale</li><li><strong>max_device_force</strong> (<em>double</em>): Maximum force applied on device</li></ul><h3>Input Links:</h3><ul><li><strong>force_feedback</strong>: Link to ForceFeedback</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -71,7 +71,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>activated</strong> (<em>bool</em>): Activate / deactivate the filter</li></ul><h3>Input Links:</h3><ul><li><strong>force_feedback</strong>: Link to ForceFeedback</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>activated</strong> (<em>bool</em>): Activate / deactivate the filter</li></ul><h3>Input Links:</h3><ul><li><strong>force_feedback</strong>: Link to ForceFeedback</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -108,7 +108,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>activated</strong> (<em>bool</em>): Activate / deactivate the filter</li></ul><h3>Input Links:</h3><ul><li><strong>force_feedback</strong>: Link to ForceFeedback</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>activated</strong> (<em>bool</em>): Activate / deactivate the filter</li></ul><h3>Input Links:</h3><ul><li><strong>force_feedback</strong>: Link to ForceFeedback</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>

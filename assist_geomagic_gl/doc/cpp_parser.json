@@ -1,0 +1,118 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/Geomagic_viewer.cpp": {
+        "factory": {
+            "add_gl": {
+                "GeomagicViewer": {
+                    "docs": []
+                }
+            }
+        },
+        "file_timestamp": 1765269036,
+        "include_path": "assist/geomagic/Geomagic_viewer.cpp",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/Geomagic_viewer.h": {
+        "classes": {
+            "GeomagicViewer": {
+                "bases": [
+                    "gl::VisualModel<Geomagic_Driver>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "gl::VisualModel<Geomagic_Driver>(p,parent)",
+                            "d_ambient(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), \"ambient\",\"ambiant mtl\"))",
+                            "d_diffuse(_init(Vec4f(0.8f,0.8f,0.8f,1.0f), \"diffuse\",\"diffuse mtl\"))",
+                            "d_specular(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), \"specular\",\"specular mtl\"))",
+                            "d_emissive(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), \"emissive\",\"emissive mtl\"))",
+                            "d_shininess(_init(45.0f, \"shininess\",\"shininess mtl\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_ambient": {
+                        "type": "Params<Vec4f>"
+                    },
+                    "d_diffuse": {
+                        "type": "Params<Vec4f>"
+                    },
+                    "d_emissive": {
+                        "type": "Params<Vec4f>"
+                    },
+                    "d_shininess": {
+                        "type": "Params<float>"
+                    },
+                    "d_specular": {
+                        "type": "Params<Vec4f>"
+                    },
+                    "m_normals": {
+                        "type": "std::vector<std::vector<Vec3d> >"
+                    }
+                },
+                "methods": [
+                    "GeomagicViewer(Geomagic_Driver * p,BaseVisualModel * parent)",
+                    "void draw(gl::VisualFlags * ) override",
+                    "void drawPart(unsigned i)",
+                    "void computeNormals()"
+                ],
+                "namespace": "assist::geomagic"
+            }
+        },
+        "file_timestamp": 1769520452,
+        "include_path": "assist/geomagic/Geomagic_viewer.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/geomagic_meshes.h": {
+        "classes": {
+            "GeomagicMeshes": {
+                "methods": [
+                    "unsigned size()",
+                    "double * getMeshPositions(int i)",
+                    "unsigned getMeshPositionSize(int i)",
+                    "unsigned * getMeshTriangles(int i)",
+                    "unsigned getMeshTriangleSize(int i)"
+                ],
+                "namespace": "assist::geomagic"
+            }
+        },
+        "file_timestamp": 1753197037,
+        "include_path": "assist/geomagic/geomagic_meshes.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh0.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh0.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh1.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh1.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh2.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh2.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh3.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh3.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh4.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh4.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh5.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh5.h",
+        "module": "assist_geomagic_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh6.h": {
+        "file_timestamp": 1753196992,
+        "include_path": "assist/geomagic/mesh/mesh6.h",
+        "module": "assist_geomagic_gl"
+    }
+}
