@@ -3,8 +3,8 @@
 
 namespace assist::geomagic {
 
-int KalmanForceFeedbackClass = assist::core::RegisterObject()
-.add_task<KalmanForceFeedback>("KalmanForceFeedback")
-.add_task<KalmanForceFeedback3D>("KalmanForceFeedback3D");
+int KalmanForceFeedbackClass = core::ObjectFactory::RegisterObject()
+.add<KalmanForceFeedback>("KalmanForceFeedback")
+.add<KalmanForceFeedback3D>("KalmanForceFeedback3D");
 
 }

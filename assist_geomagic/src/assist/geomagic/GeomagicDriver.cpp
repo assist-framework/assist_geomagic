@@ -3,7 +3,7 @@
 
 namespace assist::geomagic {
 
-int Geomagic_driverClass = assist::core::RegisterObject()
-.add_task<Geomagic_Driver>("Geomagic_driver");
+int Geomagic_driverClass = assist::core::ObjectFactory::RegisterObject()
+.add<Geomagic_Driver>("Geomagic_driver");
 
 }
