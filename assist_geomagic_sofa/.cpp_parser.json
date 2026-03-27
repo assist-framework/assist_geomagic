@@ -2,11 +2,11 @@
     "dependencies": "assist_geomagic;assist_sofa;SofaSolvers;Sofa.Component.Haptics",
     "module": "assist_geomagic_sofa",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_sofa/src/assist/geomagic/AssistForceFeedback.cpp": {
+        "src/assist/geomagic/AssistForceFeedback.cpp": {
             "file_timestamp": 1771573480,
             "include_path": "assist/geomagic/AssistForceFeedback.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_sofa/src/assist/geomagic/AssistForceFeedback.h": {
+        "src/assist/geomagic/AssistForceFeedback.h": {
             "classes": {
                 "AssistForceFeedback": {
                     "bases": [

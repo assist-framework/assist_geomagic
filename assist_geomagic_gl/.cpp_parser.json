@@ -2,7 +2,7 @@
     "dependencies": "assist_geomagic;assist_gl",
     "module": "assist_geomagic_gl",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/Geomagic_viewer.cpp": {
+        "src/assist/geomagic/Geomagic_viewer.cpp": {
             "factory": {
                 "add_gl": {
                     "GeomagicViewer": {
@@ -13,7 +13,7 @@
             "file_timestamp": 1765269036,
             "include_path": "assist/geomagic/Geomagic_viewer.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/Geomagic_viewer.h": {
+        "src/assist/geomagic/Geomagic_viewer.h": {
             "classes": {
                 "GeomagicViewer": {
                     "bases": [
@@ -52,7 +52,7 @@
             "file_timestamp": 1769520452,
             "include_path": "assist/geomagic/Geomagic_viewer.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/geomagic_meshes.h": {
+        "src/assist/geomagic/geomagic_meshes.h": {
             "classes": {
                 "GeomagicMeshes": {
                     "methods": [
@@ -68,31 +68,31 @@
             "file_timestamp": 1753197037,
             "include_path": "assist/geomagic/geomagic_meshes.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh0.h": {
+        "src/assist/geomagic/mesh/mesh0.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh0.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh1.h": {
+        "src/assist/geomagic/mesh/mesh1.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh1.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh2.h": {
+        "src/assist/geomagic/mesh/mesh2.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh2.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh3.h": {
+        "src/assist/geomagic/mesh/mesh3.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh3.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh4.h": {
+        "src/assist/geomagic/mesh/mesh4.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh4.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh5.h": {
+        "src/assist/geomagic/mesh/mesh5.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh5.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic_gl/src/assist/geomagic/mesh/mesh6.h": {
+        "src/assist/geomagic/mesh/mesh6.h": {
             "file_timestamp": 1753196992,
             "include_path": "assist/geomagic/mesh/mesh6.h"
         }

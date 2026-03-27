@@ -2,7 +2,7 @@
     "dependencies": "assist_core",
     "module": "assist_geomagic",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicDriver.cpp": {
+        "src/assist/geomagic/GeomagicDriver.cpp": {
             "factory": {
                 "add_task": {
                     "Geomagic_Driver": {
@@ -15,7 +15,7 @@
             "file_timestamp": 1763970573,
             "include_path": "assist/geomagic/GeomagicDriver.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicDriver.h": {
+        "src/assist/geomagic/GeomagicDriver.h": {
             "classes": {
                 "Geomagic_Driver": {
                     "bases": [
@@ -80,7 +80,7 @@
             "file_timestamp": 1759907547,
             "include_path": "assist/geomagic/GeomagicDriver.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicForceFeedback.h": {
+        "src/assist/geomagic/GeomagicForceFeedback.h": {
             "classes": {
                 "GeomagicForceFeedback": {
                     "methods": [
@@ -93,11 +93,11 @@
             "file_timestamp": 1753280873,
             "include_path": "assist/geomagic/GeomagicForceFeedback.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/GeomagicWrapper.cpp": {
+        "src/assist/geomagic/GeomagicWrapper.cpp": {
             "file_timestamp": 1753193663,
             "include_path": "assist/geomagic/GeomagicWrapper.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/KalmanForceFeedback.cpp": {
+        "src/assist/geomagic/KalmanForceFeedback.cpp": {
             "factory": {
                 "add_task": {
                     "KalmanForceFeedback": {
@@ -115,7 +115,7 @@
             "file_timestamp": 1763970573,
             "include_path": "assist/geomagic/KalmanForceFeedback.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/KalmanForceFeedback.h": {
+        "src/assist/geomagic/KalmanForceFeedback.h": {
             "classes": {
                 "BaseKalmanFilter": {
                     "bases": [
@@ -286,7 +286,7 @@
             "file_timestamp": 1759907547,
             "include_path": "assist/geomagic/KalmanForceFeedback.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/geomagic_model.h": {
+        "src/assist/geomagic/geomagic_model.h": {
             "classes": {
                 "GeomagicModel": {
                     "methods": [
@@ -307,7 +307,7 @@
             "file_timestamp": 1753196800,
             "include_path": "assist/geomagic/geomagic_model.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/robot/assist_geomagic/assist_geomagic/src/assist/geomagic/wrapper.h": {
+        "src/assist/geomagic/wrapper.h": {
             "file_timestamp": 1753187816,
             "include_path": "assist/geomagic/wrapper.h"
         }
