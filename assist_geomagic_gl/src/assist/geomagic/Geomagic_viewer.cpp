@@ -3,7 +3,7 @@
 
 namespace assist::geomagic {
 
-int visual_Geomagic = assist::gl::VisualFactory::RegisterClass()
+int visual_Geomagic = assist::gl::VisualFactory::RegisterGL()
 .add<GeomagicViewer>();
 
 }

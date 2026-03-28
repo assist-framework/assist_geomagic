@@ -3,7 +3,20 @@
     "module": "assist_geomagic_sofa",
     "sources": {
         "src/assist/geomagic/AssistForceFeedback.cpp": {
-            "file_timestamp": 1771573480,
+            "factories": {
+                "assistFFBClass": {
+                    "": [
+                        {
+                            "class": "AssistForceFeedback",
+                            "params": [
+                                "true"
+                            ],
+                            "template": "sofa::defaulttype::Rigid3Types"
+                        }
+                    ]
+                }
+            },
+            "file_timestamp": 1771520411,
             "include_path": "assist/geomagic/AssistForceFeedback.cpp"
         },
         "src/assist/geomagic/AssistForceFeedback.h": {
@@ -58,7 +71,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1770911655,
+            "file_timestamp": 1770916196,
             "include_path": "assist/geomagic/AssistForceFeedback.h"
         }
     }

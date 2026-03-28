@@ -3,16 +3,19 @@
     "module": "assist_geomagic",
     "sources": {
         "src/assist/geomagic/GeomagicDriver.cpp": {
-            "factory": {
-                "add_task": {
-                    "Geomagic_Driver": {
-                        "docs": [
-                            "Geomagic_driver"
-                        ]
-                    }
+            "factories": {
+                "assist::core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "Geomagic_Driver",
+                            "params": [
+                                "\"Geomagic_driver\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763970573,
+            "file_timestamp": 1774639636,
             "include_path": "assist/geomagic/GeomagicDriver.cpp"
         },
         "src/assist/geomagic/GeomagicDriver.h": {
@@ -77,7 +80,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1759907547,
+            "file_timestamp": 1774364884,
             "include_path": "assist/geomagic/GeomagicDriver.h"
         },
         "src/assist/geomagic/GeomagicForceFeedback.h": {
@@ -90,29 +93,33 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1753280873,
+            "file_timestamp": 1763160177,
             "include_path": "assist/geomagic/GeomagicForceFeedback.h"
         },
         "src/assist/geomagic/GeomagicWrapper.cpp": {
-            "file_timestamp": 1753193663,
+            "file_timestamp": 1763160177,
             "include_path": "assist/geomagic/GeomagicWrapper.cpp"
         },
         "src/assist/geomagic/KalmanForceFeedback.cpp": {
-            "factory": {
-                "add_task": {
-                    "KalmanForceFeedback": {
-                        "docs": [
-                            "KalmanForceFeedback"
-                        ]
-                    },
-                    "KalmanForceFeedback3D": {
-                        "docs": [
-                            "KalmanForceFeedback3D"
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "KalmanForceFeedback",
+                            "params": [
+                                "\"KalmanForceFeedback\""
+                            ]
+                        },
+                        {
+                            "class": "KalmanForceFeedback3D",
+                            "params": [
+                                "\"KalmanForceFeedback3D\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763970573,
+            "file_timestamp": 1774639474,
             "include_path": "assist/geomagic/KalmanForceFeedback.cpp"
         },
         "src/assist/geomagic/KalmanForceFeedback.h": {
@@ -283,7 +290,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1759907547,
+            "file_timestamp": 1774364884,
             "include_path": "assist/geomagic/KalmanForceFeedback.h"
         },
         "src/assist/geomagic/geomagic_model.h": {
@@ -304,11 +311,11 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1753196800,
+            "file_timestamp": 1763160177,
             "include_path": "assist/geomagic/geomagic_model.h"
         },
         "src/assist/geomagic/wrapper.h": {
-            "file_timestamp": 1753187816,
+            "file_timestamp": 1763160177,
             "include_path": "assist/geomagic/wrapper.h"
         }
     }
