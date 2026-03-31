@@ -16,7 +16,7 @@
                     ]
                 }
             },
-            "file_timestamp": 1771520411,
+            "file_hash": "9bfde1053d6ebad8",
             "include_path": "assist/geomagic/AssistForceFeedback.cpp"
         },
         "src/assist/geomagic/AssistForceFeedback.h": {
@@ -71,7 +71,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1770916196,
+            "file_hash": "129023d9f3b64f51",
             "include_path": "assist/geomagic/AssistForceFeedback.h"
         }
     }

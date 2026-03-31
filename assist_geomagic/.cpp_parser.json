@@ -15,7 +15,7 @@
                     ]
                 }
             },
-            "file_timestamp": 1774639636,
+            "file_hash": "f6218df1a72dde7e",
             "include_path": "assist/geomagic/GeomagicDriver.cpp"
         },
         "src/assist/geomagic/GeomagicDriver.h": {
@@ -80,7 +80,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1774364884,
+            "file_hash": "c9202ea91fcd4633",
             "include_path": "assist/geomagic/GeomagicDriver.h"
         },
         "src/assist/geomagic/GeomagicForceFeedback.h": {
@@ -93,11 +93,11 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1763160177,
+            "file_hash": "fc8ee5b7cb6d3f3b",
             "include_path": "assist/geomagic/GeomagicForceFeedback.h"
         },
         "src/assist/geomagic/GeomagicWrapper.cpp": {
-            "file_timestamp": 1763160177,
+            "file_hash": "b7d1c65413ba067c",
             "include_path": "assist/geomagic/GeomagicWrapper.cpp"
         },
         "src/assist/geomagic/KalmanForceFeedback.cpp": {
@@ -119,7 +119,7 @@
                     ]
                 }
             },
-            "file_timestamp": 1774639474,
+            "file_hash": "ed31f75fc2ecac13",
             "include_path": "assist/geomagic/KalmanForceFeedback.cpp"
         },
         "src/assist/geomagic/KalmanForceFeedback.h": {
@@ -290,7 +290,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1774364884,
+            "file_hash": "9e55825337b44510",
             "include_path": "assist/geomagic/KalmanForceFeedback.h"
         },
         "src/assist/geomagic/geomagic_model.h": {
@@ -311,11 +311,11 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_timestamp": 1763160177,
+            "file_hash": "e2a52c6ae063e456",
             "include_path": "assist/geomagic/geomagic_model.h"
         },
         "src/assist/geomagic/wrapper.h": {
-            "file_timestamp": 1763160177,
+            "file_hash": "527139613f271b90",
             "include_path": "assist/geomagic/wrapper.h"
         }
     }
