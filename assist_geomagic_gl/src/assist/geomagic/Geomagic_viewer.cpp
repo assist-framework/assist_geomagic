@@ -1,9 +1,9 @@
 #include <assist/geomagic/Geomagic_viewer.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 
 namespace assist::geomagic {
 
-int visual_Geomagic = assist::gl::VisualFactory::RegisterGL()
+int visual_Geomagic = assist::gl::OpenglFactory::RegisterGL()
 .add<GeomagicViewer>();
 
 }
