@@ -4,7 +4,7 @@
     "sources": {
         "src/assist/geomagic/Geomagic_viewer.cpp": {
             "factories": {
-                "assist::gl::VisualFactory": {
+                "assist::gl::OpenglFactory": {
                     "RegisterGL": [
                         {
                             "class": "GeomagicViewer",
@@ -13,7 +13,7 @@
                     ]
                 }
             },
-            "file_hash": "34f1864525a4b0c3",
+            "file_hash": "6ca7c2afe35d7dfb",
             "include_path": "assist/geomagic/Geomagic_viewer.cpp"
         },
         "src/assist/geomagic/Geomagic_viewer.h": {
@@ -26,7 +26,7 @@
                         {
                             "base_calls": [],
                             "initializers": [
-                                "gl::VisualModel<Geomagic_Driver>(p,parent)",
+                                "gl::VisualModel<Geomagic_Driver>(p)",
                                 "d_ambient(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), \"ambient\",\"ambiant mtl\"))",
                                 "d_diffuse(_init(Vec4f(0.8f,0.8f,0.8f,1.0f), \"diffuse\",\"diffuse mtl\"))",
                                 "d_specular(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), \"specular\",\"specular mtl\"))",
@@ -44,7 +44,7 @@
                         "m_normals": "std::vector<std::vector<Vec3d> >"
                     },
                     "methods": [
-                        "GeomagicViewer(Geomagic_Driver * p,BaseVisualModel * parent)",
+                        "GeomagicViewer(Geomagic_Driver * p)",
                         "void draw(gl::VisualFlags * ) override",
                         "void drawPart(unsigned i)",
                         "void computeNormals()"
@@ -52,7 +52,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_hash": "725346383d38fdd7",
+            "file_hash": "c2ef1642a0102cb2",
             "include_path": "assist/geomagic/Geomagic_viewer.h"
         },
         "src/assist/geomagic/geomagic_meshes.h": {
