@@ -1,9 +1,9 @@
 #pragma once
 
 #include <climits>
-#include <assist/geomagic/wrapper.h>
-#include <assist/geomagic/GeomagicForceFeedback.h>
-#include <assist/geomagic/geomagic_model.h>
+#include <assist/geomagic/legacy/wrapper.h>
+#include <assist/geomagic/force_feedback/GeomagicForceFeedback.h>
+#include <assist/geomagic/legacy/geomagic_model.h>
 #include <assist/core/model/nodes/TaskNode.h>
 
 namespace assist::geomagic {

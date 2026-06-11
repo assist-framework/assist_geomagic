@@ -3,7 +3,7 @@
 #include <assist/gl/visual/VisualModel.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/gl/GLContext.h>
-#include <assist/geomagic/GeomagicDriver.h>
+#include <assist/geomagic/legacy/GeomagicDriver.h>
 #include <assist/geomagic/geomagic_meshes.h>
 #include <assist/core/type/Mat.h>
 

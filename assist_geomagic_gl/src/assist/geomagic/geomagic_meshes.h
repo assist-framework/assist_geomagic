@@ -1,7 +1,7 @@
 #pragma once
 
 #include <math.h>
-#include <assist/geomagic/geomagic_model.h>
+#include <assist/geomagic/legacy/geomagic_model.h>
 #include <assist/geomagic/mesh/mesh0.h>
 #include <assist/geomagic/mesh/mesh1.h>
 #include <assist/geomagic/mesh/mesh2.h>

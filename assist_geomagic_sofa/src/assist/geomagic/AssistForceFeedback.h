@@ -1,7 +1,7 @@
 #pragma once
 
 #include <math.h>
-#include <assist/geomagic/GeomagicForceFeedback.h>
+#include <assist/geomagic/force_feedback/GeomagicForceFeedback.h>
 #include <sofa/component/haptics/LCPForceFeedback.h>
 #include <assist/sofaplugin/AssistSofaObject.h>
 #include <assist/core/type/RigidTypes.h>
