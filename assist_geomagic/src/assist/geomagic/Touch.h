@@ -7,9 +7,9 @@
 #include <HDU/hduError.h>
 #include <HDU/hduVector.h>
 
-namespace assist::asyncneedle {
+namespace assist::geomagic {
 
-class Geomagic : public haptics::Haptic {
+class Touch : public haptics::Haptic {
     struct OmniData {
         HDdouble angle1[3];
         HDdouble angle2[3];
@@ -31,8 +31,8 @@ public:
     Params<bool> p_button1;
     Params<bool> p_button2;
 
-    Geomagic() 
-        : p_deviceName(_init("Default Device", "Name of the Geomagic"))
+    Touch() 
+        : p_deviceName(_init(std::string("Default Device"), "device_name", "Name of the Geomagic"))
         , p_button1(_init("button1", "True if button pressed"))
         , p_button2(_init("button2", "True if button pressed"))
     {
@@ -43,8 +43,14 @@ private:
     static HDCallbackCode asyncCallback(void * param) {
         HDErrorInfo error;
 
-        Geomagic * geomagic = reinterpret_cast<Geomagic*>(param);
-        geomagic->wait_if_paused();
+        Touch * geomagic = reinterpret_cast<Touch*>(param);
+        // Cannot use geomagic->wait_if_paused(); since a return value is expected not to lock the thread.. Important at startup
+        if(geomagic->m_pause_required) {
+            geomagic->m_pause_granted = true;
+            geomagic->m_pause_granted.notify_all();
+            return HD_CALLBACK_CONTINUE;
+        }
+        geomagic->m_pause_granted = false;
         
         hdMakeCurrentDevice(geomagic->m_hHD);
         if (HD_DEVICE_ERROR(error = hdGetError())) {
