@@ -52,7 +52,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_hash": "c2ef1642a0102cb2",
+            "file_hash": "517a4274e0fd35ef",
             "include_path": "assist/geomagic/Geomagic_viewer.h"
         },
         "src/assist/geomagic/geomagic_meshes.h": {
@@ -68,7 +68,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_hash": "f5e7857655a00dfa",
+            "file_hash": "8bc26d39eb6f7ede",
             "include_path": "assist/geomagic/geomagic_meshes.h"
         },
         "src/assist/geomagic/mesh/mesh0.h": {
