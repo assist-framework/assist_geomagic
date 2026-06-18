@@ -71,7 +71,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_hash": "5143f9b312d77589",
+            "file_hash": "c5450fd2da2be4ae",
             "include_path": "assist/geomagic/AssistForceFeedback.h"
         }
     }
