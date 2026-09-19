@@ -46,7 +46,7 @@ public:
 
     }
 
-    virtual ~Geomagic_Driver() {
+    ~Geomagic_Driver() override {
         if (m_hStateHandle == HD_INVALID_HANDLE) return;
 
         hdUnschedule(m_hStateHandle);
@@ -54,7 +54,7 @@ public:
         hdDisableDevice(m_hHD);
     }
 
-    void init() {
+    void init() override {
         HDErrorInfo error;
 
         m_hStateHandle = HD_INVALID_HANDLE;

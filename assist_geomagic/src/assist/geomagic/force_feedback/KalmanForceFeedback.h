@@ -17,7 +17,7 @@ public:
         KalmanAccessor(BaseKalmanFilter * k)
         : m_kalman(k) {}
 
-        void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const {
+        void computeForce(const assist::Vec3d & pos_state, const assist::Quat & ori_state, Vec3d & f) const override {
             if (!m_kalman->d_force_feedback.isConnected()) {
                 std::cerr << "No inpout forcefeedback is connected" << std::endl;
                 return;
@@ -78,7 +78,7 @@ public:
     , kfZ(0.01, 0.1)
     {}
 
-    inline void applyFilter(Vec3d & f) {
+    inline void applyFilter(Vec3d & f) override {
         f[0] = kfX.update(f[0]);
         f[1] = kfY.update(f[1]);
         f[2] = kfZ.update(f[2]);
