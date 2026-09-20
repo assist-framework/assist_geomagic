@@ -663,7 +663,7 @@
                     "namespace": "assist::geomagic"
                 }
             },
-            "file_hash": "ff6dd14b46c82a8",
+            "file_hash": "dbe4047524bd4019",
             "include_path": "assist/geomagic/legacy/GeomagicDriver.h"
         },
         "src/assist/geomagic/legacy/GeomagicWrapper.cpp": {
