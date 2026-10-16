@@ -3,7 +3,7 @@
 #include <assist/gl/visual/VisualModel.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/gl/GLContext.h>
-#include <assist/geomagic/legacy/GeomagicDriver.h>
+#include <assist/geomagic/Touch.h>
 #include <assist/geomagic/geomagic_meshes.h>
 #include <assist/core/type/Mat.h>
 
@@ -25,22 +25,16 @@ static core::Mat<4,4, GLdouble> getInitialTransform() {
 //change the axis of the omni
 static const core::Mat<4,4, GLdouble> initialTransform = getInitialTransform();
 
-class GeomagicViewer : public gl::VisualModel<Geomagic_Driver> {
+class GeomagicViewer : public gl::VisualModel<Touch> {
 public:
-    typedef typename Geomagic_Driver::MODEL MODEL;
-
-    typedef Vec<MODEL::size(),double> Joint;
-    typedef Vec<6,bool> TargetDof;
-    typedef Vec<MODEL::size(),bool> JointDof;
-
     Params<Vec4f> d_ambient;
     Params<Vec4f> d_diffuse;
     Params<Vec4f> d_specular;
     Params<Vec4f> d_emissive;
     Params<float> d_shininess;
 
-    GeomagicViewer(Geomagic_Driver * p)
-    : gl::VisualModel<Geomagic_Driver>(p)
+    GeomagicViewer(Touch * p)
+    : gl::VisualModel<Touch>(p)
     , d_ambient(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), "ambient","ambiant mtl"))
     , d_diffuse(_init(Vec4f(0.8f,0.8f,0.8f,1.0f), "diffuse","diffuse mtl"))
     , d_specular(_init(Vec4f(0.1f,0.1f,0.1f,1.0f), "specular","specular mtl"))
@@ -49,21 +43,8 @@ public:
     {}
 
     void draw(gl::VisualFlags * ) override {
-        Geomagic_Driver * robot = getThis();
-        glPushMatrix();
-
-        computeNormals();
-
-        core::Mat<4,4, GLdouble> M;
-        robot->d_positionBase.getValue().writeOpenGlMatrix((double*) M.ptr());
-        glMultMatrixd((double*) M.ptr());
-
-        //scale the omni
-        glScaled(robot->d_scale.getValue(),robot->d_scale.getValue(),robot->d_scale.getValue());
-
-        //change the initial frame of the omni
-        glMultMatrixd((double*) initialTransform.ptr());
-
+        Touch * robot = getThis();
+        
         glEnable(GL_LIGHTING);
 
         Vec4f ambient = d_ambient.getValue();
@@ -78,32 +59,52 @@ public:
         glMaterialfv (GL_FRONT_AND_BACK, GL_EMISSION, emissive.data());
         glMaterialf (GL_FRONT_AND_BACK, GL_SHININESS, shininess);
 
+        glPushMatrix();
+        //scale the omni
+        glScaled(robot->get_world_scale(), robot->get_world_scale(),robot->get_world_scale());
+        //change the initial frame of the omni
+
+        core::Mat<4,4, GLdouble> M;
+        robot->get_world_base_orientation().writeOpenGlMatrix((double*)M.ptr());
+        M[3][0] = robot->p_base_position.getValue()[0];
+        M[3][1] = robot->p_base_position.getValue()[1];
+        M[3][2] = robot->p_base_position.getValue()[2];
+        
+        glMultMatrixd((double*) M.ptr());
+
+        computeNormals();
+
         for (unsigned i=0;i<GeomagicMeshes::size();i++) {
             drawPart(i);
-            GeomagicModel::getMatrix(M,i,robot->d_joints.getValue()[i]);
+            if(i < 3)
+                GeomagicModel::getMatrix(M,i,robot->getJointAngle(i));
+            else
+                GeomagicModel::getMatrix(M,i,robot->getGimbleAngle(i));
             glMultTransposeMatrixd((double*) M.ptr());
         }
-        drawPart(6);
 
         glPopMatrix();
 
-        glPointSize(10);
-        Vector3 P = robot->d_position.getValue().getCenter();
-        Vector3 X = robot->d_position.getValue().getOrientation().rotate(Vector3(robot->d_scale.getValue()*10,0,0));
-        Vector3 Y = robot->d_position.getValue().getOrientation().rotate(Vector3(0,robot->d_scale.getValue()*10,0));
-        Vector3 Z = robot->d_position.getValue().getOrientation().rotate(Vector3(0,0,robot->d_scale.getValue()*10));
+        auto const& e = robot->d_end_effector.getValue();
+        auto const& pos = e.getCenter();
+        auto const& dir = e.getOrientation();
 
+        auto front = robot->p_scale.getValue() * dir.rotate(Vec3d(0, 0, -1));
+        auto up = robot->p_scale.getValue() * dir.rotate(Vec3d(0, 1, 0));
+        auto right = robot->p_scale.getValue() * dir.rotate(Vec3d(1, 0, 0));
+
+        glDisable(GL_LIGHTING);
         glLineWidth(1);
         glBegin(GL_LINES);
             glColor3d(1,0,0);
-            glVertex3d(P[0],     P[1],     P[2]);
-            glVertex3d(P[0]+X[0],P[1]+X[1],P[2]+X[2]);
+            glVertex3d(pos[0],            pos[1],            pos[2]);
+            glVertex3d(pos[0] + front[0], pos[1] + front[1], pos[2] + front[2]);
             glColor3d(0,1,0);
-            glVertex3d(P[0],     P[1],     P[2]);
-            glVertex3d(P[0]+Y[0],P[1]+Y[1],P[2]+Y[2]);
+            glVertex3d(pos[0],            pos[1],            pos[2]);
+            glVertex3d(pos[0] + up[0], pos[1] + up[1], pos[2] + up[2]);
             glColor3d(0,0,1);
-            glVertex3d(P[0],     P[1],     P[2]);
-            glVertex3d(P[0]+Z[0],P[1]+Z[1],P[2]+Z[2]);
+            glVertex3d(pos[0],            pos[1],            pos[2]);
+            glVertex3d(pos[0] + right[0], pos[1] + right[1], pos[2] + right[2]);
         glEnd();
     }
 

@@ -39,6 +39,14 @@ public:
         if (!init_geomagic()) std::cerr << "Couldn't initialize geomagic haptic interface\n";
     }
 
+    double getJointAngle(size_t i) const { return m_data.angle1[i % 3]; }
+    double getGimbleAngle(size_t i) const { return m_data.angle2[i % 3]; }
+
+    double get_world_scale() const override { return p_scale.getValue() / 30; }
+    Quatd get_world_base_orientation() const override {
+        return p_base_orientation.getValue() * Quat(0.521334, -0.477714, 0.477714, 0.521334);
+    }
+
 private:
     static HDCallbackCode asyncCallback(void * param) {
         HDErrorInfo error;
@@ -66,12 +74,19 @@ private:
 
         hdGetIntegerv(HD_CURRENT_BUTTONS, &geomagic->m_data.buttonState);
         hdGetDoublev(HD_CURRENT_TRANSFORM, geomagic->m_data.transform);
-        hdGetDoublev(HD_CURRENT_POSITION, geomagic->m_data.pos);
 
         //angles
-        hdGetDoublev(HD_CURRENT_JOINT_ANGLES, geomagic->m_data.angle1);
-        hdGetDoublev(HD_CURRENT_GIMBAL_ANGLES, geomagic->m_data.angle2);
+        Vec3d joint, gimbal;
+        hdGetDoublev(HD_CURRENT_JOINT_ANGLES, joint.data());
+        hdGetDoublev(HD_CURRENT_GIMBAL_ANGLES, gimbal.data());
         
+        geomagic->m_data.angle1[0] = joint[0];
+        geomagic->m_data.angle1[1] = joint[1];
+        geomagic->m_data.angle1[2] = -(M_PI/2)+joint[2]-joint[1];
+        geomagic->m_data.angle2[0] = -(M_PI/2)-gimbal[0];
+        geomagic->m_data.angle2[1] = gimbal[1];
+        geomagic->m_data.angle2[2] = -(M_PI/2)-gimbal[2];
+
         geomagic->update();
 
         hdEndFrame(geomagic->m_hHD);
@@ -130,16 +145,16 @@ private:
         auto & end_effector = d_end_effector.beginEdit();
 
         auto & pos = end_effector.getCenter();
-        pos = {m_data.pos[0], m_data.pos[1], m_data.pos[2]};
+        // end effector's position corrected to match mesh
+        pos = (Vec3d(m_data.transform[12], m_data.transform[13], m_data.transform[14]) + Vec3d(20, -25, 170)) / 10.0;
         
         Mat3x3d mrot(Mat3x3d::Line(m_data.transform[0], m_data.transform[4], m_data.transform[8]),
                      Mat3x3d::Line(m_data.transform[1], m_data.transform[5], m_data.transform[9]),
                      Mat3x3d::Line(m_data.transform[2], m_data.transform[6], m_data.transform[10]));
-
         Quat& orientation = end_effector.getOrientation();
         orientation.fromMatrix(mrot);
-        
-        set_end_effector(pos, orientation);
+
+        set_local_end_effector(pos, orientation);
         
         d_end_effector.endEdit();
 
