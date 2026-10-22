@@ -60,17 +60,17 @@ public:
         glMaterialf (GL_FRONT_AND_BACK, GL_SHININESS, shininess);
 
         glPushMatrix();
-        //scale the omni
-        glScaled(robot->get_world_scale(), robot->get_world_scale(),robot->get_world_scale());
-        //change the initial frame of the omni
 
         core::Mat<4,4, GLdouble> M;
+
         robot->get_world_base_orientation().writeOpenGlMatrix((double*)M.ptr());
         M[3][0] = robot->p_base_position.getValue()[0];
         M[3][1] = robot->p_base_position.getValue()[1];
         M[3][2] = robot->p_base_position.getValue()[2];
         
         glMultMatrixd((double*) M.ptr());
+        glScaled(robot->get_world_scale(), robot->get_world_scale(),robot->get_world_scale());
+        
 
         computeNormals();
 

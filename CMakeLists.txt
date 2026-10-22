@@ -1,4 +1,4 @@
 add_assist_plugin(assist_geomagic)
 add_assist_plugin(assist_geomagic_gl)
 add_assist_plugin(assist_geomagic_sofa)
-
+add_assist_plugin(assist_geomagic_robot)
