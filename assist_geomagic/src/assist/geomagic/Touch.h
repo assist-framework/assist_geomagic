@@ -91,7 +91,8 @@ private:
 
         hdEndFrame(geomagic->m_hHD);
 
-        geomagic->ev_step.notify_event();
+
+        geomagic->ev_step.notify_event(geomagic->get_dt());
 
         return HD_CALLBACK_CONTINUE;
     }
