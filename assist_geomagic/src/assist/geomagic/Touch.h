@@ -30,11 +30,13 @@ public:
     Params< std::string > p_deviceName;
     Params<bool> p_button1;
     Params<bool> p_button2;
+    Params<Vec3d> p_tmp;
 
     Touch() 
         : p_deviceName(_init(std::string("Default Device"), "device_name", "Name of the Geomagic"))
         , p_button1(_init("button1", "True if button pressed"))
         , p_button2(_init("button2", "True if button pressed"))
+        , p_tmp(_init("tmp", ""))
     {
         if (!init_geomagic()) std::cerr << "Couldn't initialize geomagic haptic interface\n";
     }
@@ -42,7 +44,7 @@ public:
     double getJointAngle(size_t i) const { return m_data.angle1[i % 3]; }
     double getGimbleAngle(size_t i) const { return m_data.angle2[i % 3]; }
 
-    double get_world_scale() const override { return p_scale.getValue() / 30; }
+    double get_world_scale() const override { return p_scale.getValue() / 300; }
     Quatd get_world_tool_orientation() const override { return Quat(0, 0.707107, 0, 0.707107) * p_tool_orientation.getValue(); }
 
 private:
@@ -145,7 +147,7 @@ private:
 
         auto & pos = end_effector.getCenter();
         // end effector's position corrected to match mesh
-        pos = (Vec3d(m_data.transform[12], m_data.transform[13], m_data.transform[14]) + Vec3d(20, -25, 170)) / 10.0;
+        pos = Vec3d(m_data.transform[12], m_data.transform[13], m_data.transform[14]);
 
         Mat3x3d mrot(Mat3x3d::Line(m_data.transform[0], m_data.transform[4], m_data.transform[8]),
                      Mat3x3d::Line(m_data.transform[1], m_data.transform[5], m_data.transform[9]),

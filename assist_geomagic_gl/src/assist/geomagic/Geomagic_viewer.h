@@ -65,12 +65,12 @@ public:
 
         robot->get_world_base_orientation().writeOpenGlMatrix((double*)M.ptr());
         Quat(0.521334, -0.477714, 0.477714, 0.521334).writeOpenGlMatrix((double*)M.ptr()); // the mesh is not upside up.
-        M[3][0] = robot->p_base_position.getValue()[0];
-        M[3][1] = robot->p_base_position.getValue()[1];
-        M[3][2] = robot->p_base_position.getValue()[2];
-        
+        M[3][0] = robot->p_base_position.getValue()[0] - 2.5;
+        M[3][1] = robot->p_base_position.getValue()[1] + 2.7;
+        M[3][2] = robot->p_base_position.getValue()[2] - 17.5;
+         
+        glScaled(robot->get_world_scale() * 10, robot->get_world_scale() * 10,robot->get_world_scale() * 10);
         glMultMatrixd((double*) M.ptr());
-        glScaled(robot->get_world_scale(), robot->get_world_scale(),robot->get_world_scale());
         
 
         computeNormals();
