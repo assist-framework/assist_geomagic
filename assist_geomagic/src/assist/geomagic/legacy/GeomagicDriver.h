@@ -1,7 +1,7 @@
 #pragma once
 
 #include <assist/geomagic/legacy/wrapper.h>
-#include <assist/geomagic/force_feedback/GeomagicForceFeedback.h>
+#include <assist/geomagic/legacy/force_feedback/GeomagicForceFeedback.h>
 #include <assist/geomagic/legacy/geomagic_model.h>
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/helper/Scheduler.h>

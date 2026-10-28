@@ -1,4 +1,4 @@
-#include <assist/geomagic/force_feedback/KalmanForceFeedback.h>
+#include <assist/geomagic/legacy/force_feedback/KalmanForceFeedback.h>
 #include <assist/core/ObjectFactory.h>
 
 namespace assist::geomagic {
