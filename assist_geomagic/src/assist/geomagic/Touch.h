@@ -148,7 +148,7 @@ private:
         auto & pos = end_effector.getCenter();
         // end effector's position corrected to match mesh
         pos = (Vec3d(m_data.transform[12], m_data.transform[13], m_data.transform[14]) + Vec3d(20, -25, 170)) / 10.0;
-        
+
         Mat3x3d mrot(Mat3x3d::Line(m_data.transform[0], m_data.transform[4], m_data.transform[8]),
                      Mat3x3d::Line(m_data.transform[1], m_data.transform[5], m_data.transform[9]),
                      Mat3x3d::Line(m_data.transform[2], m_data.transform[6], m_data.transform[10]));
@@ -164,6 +164,9 @@ private:
             get_real_force(force_in_omni);
             hdSetDoublev(HD_CURRENT_FORCE, force_in_omni.data());
         }
+
+        p_button1.setValue(m_data.buttonState & HD_DEVICE_BUTTON_1);
+        p_button2.setValue(m_data.buttonState & HD_DEVICE_BUTTON_2);
     }
 };
 
