@@ -64,6 +64,7 @@ public:
         core::Mat<4,4, GLdouble> M;
 
         robot->get_world_base_orientation().writeOpenGlMatrix((double*)M.ptr());
+        Quat(0.521334, -0.477714, 0.477714, 0.521334).writeOpenGlMatrix((double*)M.ptr()); // the mesh is not upside up.
         M[3][0] = robot->p_base_position.getValue()[0];
         M[3][1] = robot->p_base_position.getValue()[1];
         M[3][2] = robot->p_base_position.getValue()[2];

@@ -43,9 +43,7 @@ public:
     double getGimbleAngle(size_t i) const { return m_data.angle2[i % 3]; }
 
     double get_world_scale() const override { return p_scale.getValue() / 30; }
-    Quatd get_world_base_orientation() const override {
-        return p_base_orientation.getValue() * Quat(0.521334, -0.477714, 0.477714, 0.521334);
-    }
+    Quatd get_world_tool_orientation() const override { return Quat(0, 0.707107, 0, 0.707107) * p_tool_orientation.getValue(); }
 
 private:
     static HDCallbackCode asyncCallback(void * param) {
