@@ -30,13 +30,11 @@ public:
     Params< std::string > p_deviceName;
     Params<bool> p_button1;
     Params<bool> p_button2;
-    Params<Vec3d> p_tmp;
 
     Touch() 
         : p_deviceName(_init(std::string("Default Device"), "device_name", "Name of the Geomagic"))
         , p_button1(_init("button1", "True if button pressed"))
         , p_button2(_init("button2", "True if button pressed"))
-        , p_tmp(_init("tmp", ""))
     {
         if (!init_geomagic()) std::cerr << "Couldn't initialize geomagic haptic interface\n";
     }
