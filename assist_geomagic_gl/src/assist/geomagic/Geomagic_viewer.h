@@ -12,17 +12,6 @@
 
 namespace assist::geomagic {
 
-/*!
-* \brief 3D view of a Touch: the meshes are attached to the bodies of its kinematic model
-*
-* The kinematics only comes from the block (product of exponentials, mm, frame of the driver). Everything that is
-* specific to the meshes stays here: they are in cm, and each mesh was placed by the old model of the view
-* (GeomagicModel, rotation Q0 and offset (20, -25, 170) mm from the driver). For each mesh b, a fixed transform C_b
-* from its body of the model is computed once, at a reference configuration:
-*   frame of the mesh b = body_b(theta) * C_b, vertices in cm.
-* As the old model differs from the driver (about 5 deg and 9 mm), the meshes may be slightly off far from the
-* reference configuration: only the display is concerned, the measures and the model are not.
-*/
 class GeomagicViewer : public gl::VisualModel<Touch> {
 public:
     Params<Vec4f> d_ambient;
@@ -45,13 +34,13 @@ public:
     }
 
     // box of the drawn device (world), so that the view can be centred on it
+    // TODO : Precompute BBox 
     void computeBBox(gl::BoundingBox & res) override {
         Touch * touch = getThis();
-        const Touch::Display display = touch->getDisplay();
-        if (!display.valid) return;
-        if (!m_attached) attachMeshes(display.model);
+        
+        if (!m_attached) attachMeshes(touch->get_model());
         for (unsigned b = 0; b < GeomagicMeshes::size(); b++) {
-            const Rigid F = meshFrame(touch, display, b);
+            const Rigid F = meshFrame(touch, b);
             const double * p = GeomagicMeshes::getMeshPositions(b);
             for (unsigned i = 0; i + 2 < GeomagicMeshes::getMeshPositionSize(b); i += 30)   // one vertex out of ten
                 res.include(F.getCenter() + F.getOrientation().rotate(Vec3d(p[i], p[i + 1], p[i + 2]) * touch->p_scale.getValue()));
@@ -60,9 +49,7 @@ public:
 
     void draw(gl::VisualFlags *) override {
         Touch * touch = getThis();
-        const Touch::Display display = touch->getDisplay();
-        if (!display.valid) return;
-        if (!m_attached) attachMeshes(display.model);
+        if (!m_attached) attachMeshes(touch->get_model());
 
         glEnable(GL_LIGHTING);
         Vec4f ambient = d_ambient.getValue(), diffuse = d_diffuse.getValue(), specular = d_specular.getValue(),
@@ -78,7 +65,7 @@ public:
         const double s = touch->p_scale.getValue();
         for (unsigned b = 0; b < GeomagicMeshes::size(); b++) {
             glPushMatrix();
-            multiply(meshFrame(touch, display, b));
+            multiply(meshFrame(touch, b));
             glScaled(s, s, s);
             drawPart(b);
             glPopMatrix();
@@ -160,8 +147,8 @@ private:
     }
 
     // the attachment is applied in the frame of the driver, before the world transform
-    Rigid meshFrame(Touch * touch, const Touch::Display & display, unsigned b) const {
-        const Rigid inDriver = PoE::compose(display.model.body(b, display.theta), m_attach[b]);
+    Rigid meshFrame(Touch * touch, unsigned b) const {
+        const Rigid inDriver = PoE::compose(touch->get_model().body(b, touch->d_joints.getValue()), m_attach[b]);
         return worldFrame(touch, inDriver);
     }
 

@@ -6,25 +6,11 @@
 #include <HD/hd.h>
 
 #include <iostream>
-#include <mutex>
 #include <string>
 #include <vector>
 
 namespace assist::geomagic {
 
-/*!
-* \class Touch
-* \brief Geomagic Touch (OpenHaptics)
-*
-* The measures, the kinematic model and the world are kept separate; the meshes only belong to the 3D view
-* (plugin assist_geomagic_gl).
-* - Measures of the driver (servo thread, 1 kHz): raw angles q = (j0 j1 j2 g0 g1 g2) (`joints`), buttons, pose of the
-*   TCP computed by the driver (HD_CURRENT_TRANSFORM: centre of the gimbal, mm, frame of the driver), no offset.
-* - Model: product of exponentials of the raw angles (`model`, `joint_mapping`), identified on the device of the lab
-*   (6000 poses: identical to the pose of the driver). Gives the frame of each body for the meshes.
-* - World (Haptic): end_effector = base_position + base_orientation * (scale * 0.1 * TCP): the driver gives mm, the
-*   world of Assist is in cm; `scale` is a pure amplification (1: real size).
-*/
 class Touch : public haptics::Haptic {
 public:
     // model identified on the Touch of the lab (29/10/2026): mm, frame of the driver
@@ -44,19 +30,14 @@ public:
     Params<std::string> p_deviceName;
     Params<bool> p_button1;
     Params<bool> p_button2;
-    Params<std::string> p_model;
-    Params<std::string> p_jointMapping;
 
     Touch()
-        : p_deviceName(_init(std::string("Default Device"), "device_name", "Name of the Geomagic"))
-        , p_button1(_init(false, "button1", "True if button pressed"))
-        , p_button2(_init(false, "button2", "True if button pressed"))
-        , p_model(_init(std::string(DEFAULT_MODEL), "model", "Kinematic model: product of exponentials (mm, frame of the driver)"))
-        , p_jointMapping(_init(std::string(DEFAULT_MAPPING), "joint_mapping", "theta = A q + b from the raw angles of the driver: A (6x6, row by row) then b (rad)"))
+        : p_deviceName(_init(std::string("Default Device"), "device_name", "Name of the Geomagic, should match the one given in the Touch_AdvancedConfig tool."))
+        , p_button1(_init(false, "button1", "The button near the tip of the stylus. True when pressed"))
+        , p_button2(_init(false, "button2", "The button near the rear of the stylus. True when pressed"))
     {
-        p_model.add_callback(std::bind(&Touch::modelChanged, this));
-        p_jointMapping.add_callback(std::bind(&Touch::modelChanged, this));
-        modelChanged();
+        m_model.parseModel(DEFAULT_MODEL);
+        m_model.parseMapping(DEFAULT_MAPPING);
         if (!init_geomagic()) std::cerr << "[Touch] Couldn't initialize the device '" << p_deviceName.getValue() << "'" << std::endl;
     }
 
@@ -65,57 +46,42 @@ public:
         if (m_hHD != HD_INVALID_HANDLE) hdDisableDevice(m_hHD);
     }
 
-    // the driver gives mm, the world of Assist is in cm
+    // the driver gives milimeters, the Assist haptic convention want centimeters
     double get_world_scale() const override { return p_scale.getValue() * 0.1; }
     Quatd get_world_tool_orientation() const override { return Quat(0, 0.707107, 0, 0.707107) * p_tool_orientation.getValue(); }
 
-    // for the 3D view (GL thread): angles of the model and model, thread safe
-    struct Display {
-        bool valid = false;
-        std::vector<double> theta;
-        haptics::ProductOfExponentials model;
-    };
-    Display getDisplay() const {
-        std::lock_guard<std::mutex> lock(m_mutex);
-        return m_display;
-    }
+    haptics::ProductOfExponentials const& get_model() const { return m_model; }
 
 private:
     HHD m_hHD = HD_INVALID_HANDLE;
     HDSchedulerHandle m_hStateHandle = HD_INVALID_HANDLE;
-    mutable std::mutex m_mutex;
-    haptics::ProductOfExponentials m_model;   // m_mutex
-    Display m_display;                         // m_mutex
+    haptics::ProductOfExponentials m_model;
 
-    void modelChanged() {
-        haptics::ProductOfExponentials model;
-        if (!model.parseModel(p_model.getValue()) || model.size() != 6 || !model.parseMapping(p_jointMapping.getValue())) {
-            std::cerr << "[Touch] Invalid model or joint mapping: the previous one is kept" << std::endl;
-            return;
-        }
-        std::lock_guard<std::mutex> lock(m_mutex);
-        m_model = model;
-    }
-
-    static void printError(const HDErrorInfo & error, const char * message) {
+    static void printError(const HDErrorInfo & error, std::string const& message) {
         std::cerr << "[Touch] " << message << ": " << hdGetErrorString(error.errorCode)
                   << " (internal code " << error.internalErrorCode << ")" << std::endl;
     }
 
     bool init_geomagic() {
+        auto & joints = d_joints.beginEdit();
+        joints.resize(6, 0.0);
+        d_joints.endEdit();
+
         HDErrorInfo error;
         m_hHD = hdInitDevice(p_deviceName.getValue().c_str());
-        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "init"); m_hHD = HD_INVALID_HANDLE; return false; }
+        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "Couldn't initialize the Touch device"); m_hHD = HD_INVALID_HANDLE; return false; }
+
         hdMakeCurrentDevice(m_hHD);
         hdEnable(HD_FORCE_OUTPUT);
         m_hStateHandle = hdScheduleAsynchronous(asyncCallback, this, HD_DEFAULT_SCHEDULER_PRIORITY);
-        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "schedule"); return false; }
+        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "Couldn't assign the async callback function"); return false; }
+
         hdStartScheduler();
-        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "scheduler"); return false; }
+        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "Couldn't start the scheduler"); return false; }
+
         return true;
     }
 
-    // servo thread of the driver (1 kHz)
     static HDCallbackCode asyncCallback(void * param) {
         Touch * self = reinterpret_cast<Touch *>(param);
         // Cannot use wait_if_paused(): a return value is expected, the thread must not be locked
@@ -128,17 +94,17 @@ private:
 
         HDErrorInfo error;
         hdMakeCurrentDevice(self->m_hHD);
-        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "current device"); return HD_CALLBACK_CONTINUE; }
+        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, self->p_deviceName.getValue() + " failed to activate"); return HD_CALLBACK_CONTINUE; }
         hdBeginFrame(self->m_hHD);
-        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "begin frame"); return HD_CALLBACK_CONTINUE; }
+        if (HD_DEVICE_ERROR(error = hdGetError())) { printError(error, "Couldn't start the frame"); return HD_CALLBACK_CONTINUE; }
 
-        HDdouble transform[16], joints[3], gimbal[3];
+        HDdouble transform[16], joints[6];
         HDint buttons = 0;
         hdGetDoublev(HD_CURRENT_TRANSFORM, transform);
         hdGetDoublev(HD_CURRENT_JOINT_ANGLES, joints);
-        hdGetDoublev(HD_CURRENT_GIMBAL_ANGLES, gimbal);
+        hdGetDoublev(HD_CURRENT_GIMBAL_ANGLES, joints + 3);
         hdGetIntegerv(HD_CURRENT_BUTTONS, &buttons);
-        self->update(transform, joints, gimbal, buttons);
+        self->update(transform, joints, buttons);
         hdEndFrame(self->m_hHD);
 
         if (HD_DEVICE_ERROR(error = hdGetError())) printError(error, "servo loop");
@@ -147,25 +113,13 @@ private:
         return HD_CALLBACK_CONTINUE;
     }
 
-    void update(const HDdouble * T, const HDdouble * joints, const HDdouble * gimbal, HDint buttons) {
-        const std::vector<double> q{joints[0], joints[1], joints[2], gimbal[0], gimbal[1], gimbal[2]};
-
-        haptics::ProductOfExponentials model;
-        {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            model = m_model;
-        }
-        const std::vector<double> theta = model.thetas(q);
-
-        // TCP, frame of the driver (mm): pose of the driver (column-major 4x4)
+    void update(const HDdouble * T, const HDdouble * q, HDint buttons) {
         Mat3x3d R(Mat3x3d::Line(T[0], T[4], T[8]), Mat3x3d::Line(T[1], T[5], T[9]), Mat3x3d::Line(T[2], T[6], T[10]));
         Quat o;
         o.fromMatrix(R);
         o.normalize();
-        const Rigid tcp(Vec3d(T[12], T[13], T[14]), o);
 
-        set_local_end_effector(tcp.getCenter(), tcp.getOrientation());
-        set_joints(q);
+        set_local_end_effector(Vec3d(T[12], T[13], T[14]), o);
 
         if (d_force.isConnected()) {
             Vector3 force_in_omni = d_force.getValue();
@@ -173,13 +127,12 @@ private:
             hdSetDoublev(HD_CURRENT_FORCE, force_in_omni.data());
         }
 
+        auto & joints = d_joints.beginEdit();
+        joints = m_model.thetas(q, 6);
+        d_joints.endEdit();
+
         p_button1.setValue(buttons & HD_DEVICE_BUTTON_1);
         p_button2.setValue(buttons & HD_DEVICE_BUTTON_2);
-
-        std::lock_guard<std::mutex> lock(m_mutex);
-        m_display.valid = true;
-        m_display.theta = theta;
-        m_display.model = model;
     }
 };
 
