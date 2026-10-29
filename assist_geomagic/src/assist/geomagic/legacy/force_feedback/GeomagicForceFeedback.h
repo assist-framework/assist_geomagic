@@ -4,7 +4,7 @@
 #include <iostream>
 #include <assist/core/type/RigidTypes.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 class GeomagicForceFeedback {
 public:

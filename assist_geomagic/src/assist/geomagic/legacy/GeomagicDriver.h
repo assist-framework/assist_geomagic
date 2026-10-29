@@ -7,7 +7,7 @@
 #include <assist/core/helper/Scheduler.h>
 #include <climits>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 using namespace std::chrono_literals;
 

@@ -4,7 +4,7 @@
 #include <assist/geomagic/legacy/force_feedback/GeomagicForceFeedback.h>
 #include <assist/core/model/nodes/TaskNode.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 using namespace std::chrono_literals;
 

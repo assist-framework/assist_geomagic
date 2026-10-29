@@ -1,7 +1,7 @@
 #include <assist/core/ObjectFactory.h>
 #include <assist/geomagic/Touch.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 static int GeomagicClass = core::ObjectFactory::RegisterObject()
 .add<Touch>(R"md(

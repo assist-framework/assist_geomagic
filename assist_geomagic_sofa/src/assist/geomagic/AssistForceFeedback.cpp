@@ -2,7 +2,7 @@
 #include <assist/geomagic/AssistForceFeedback.h>
 #include <assist/sofaplugin/SofaFactory.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 
 static void register_sofa_objects(void) __attribute__((constructor));

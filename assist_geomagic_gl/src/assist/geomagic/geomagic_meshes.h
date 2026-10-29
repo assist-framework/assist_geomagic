@@ -10,7 +10,7 @@
 #include <assist/geomagic/mesh/mesh5.h>
 #include <assist/geomagic/mesh/mesh6.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 struct GeomagicMeshes {
 

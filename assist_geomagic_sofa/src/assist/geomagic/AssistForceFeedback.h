@@ -6,7 +6,7 @@
 #include <assist/sofaplugin/AssistSofaObject.h>
 #include <assist/core/type/RigidTypes.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 template<class DataTypes>
 class AssistForceFeedback : public assist::sofaplugin::AssistSofaObject<sofa::component::haptics::LCPForceFeedback<DataTypes> > {

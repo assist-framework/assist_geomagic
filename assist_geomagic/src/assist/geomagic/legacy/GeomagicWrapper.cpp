@@ -4,7 +4,7 @@
 #include <HDU/hduError.h>
 #include <HDU/hduVector.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 	
 HDAPI void HDAPIENTRY hdMakeCurrentDevice(HHD hHD) {
 	::hdMakeCurrentDevice(hHD);

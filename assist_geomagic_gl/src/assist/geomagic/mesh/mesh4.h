@@ -1,6 +1,6 @@
 #pragma once
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 namespace GeomagicModel_Mesh4 {
 

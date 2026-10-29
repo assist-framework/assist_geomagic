@@ -9,24 +9,10 @@
 #include <string>
 #include <vector>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
-class Touch : public haptics::Haptic {
+class Touch : public Haptic {
 public:
-    // model identified on the Touch of the lab (29/10/2026): mm, frame of the driver
-    static constexpr const char * DEFAULT_MODEL =
-        "6  R -2.497909006e-09 -1 3.109460099e-09 -6.408223689e-07 -5.234776381e-07 -168.3499997"
-        "  R -0.9996300477 8.726720702e-10 0.02719867218 -6.09569704e-07 23.34999958 -168.3499993"
-        "  R -0.9996300477 -2.25771741e-09 0.02719867211 3.626692026 24.91651509 -35.05853125"
-        "  R 0.02719864378 0.001153344454 0.9996293831 3.626692062 24.91651563 -35.05853125"
-        "  R -0.003909239161 -0.9999915649 0.001260132262 7.253631522 25.07031471 98.24204696"
-        "  R -0.9977928412 0.003984173434 0.066284029 7.253631545 25.07031458 98.24204731"
-        "  tool 7.253631046 25.07031458 98.24204707 0.6832406697 -0.006339577309 -0.7301555606 0.003859241136";
-    // theta = A q + b: signs of the gimbal, parallelogram of the elbow (theta_2 = j2 - j1), offsets (rad)
-    static constexpr const char * DEFAULT_MAPPING =
-        "1 0 0 0 0 0   0 1 0 0 0 0   0 -1 1 0 0 0   0 0 0 -1 0 0   0 0 0 0 1 0   0 0 0 0 0 -1   "
-        "0.027202021476003355 -0.011747673314039333 -1.5602020090030568 -1.5668542467379132 0.03913542856032643 -1.5840972948206962";
-
     Params<std::string> p_deviceName;
     Params<bool> p_button1;
     Params<bool> p_button2;
@@ -36,8 +22,6 @@ public:
         , p_button1(_init(false, "button1", "The button near the tip of the stylus. True when pressed"))
         , p_button2(_init(false, "button2", "The button near the rear of the stylus. True when pressed"))
     {
-        m_model.parseModel(DEFAULT_MODEL);
-        m_model.parseMapping(DEFAULT_MAPPING);
         if (!init_geomagic()) std::cerr << "[Touch] Couldn't initialize the device '" << p_deviceName.getValue() << "'" << std::endl;
     }
 
@@ -48,14 +32,24 @@ public:
 
     // the driver gives milimeters, the Assist haptic convention want centimeters
     double get_world_scale() const override { return p_scale.getValue() * 0.1; }
-    Quatd get_world_tool_orientation() const override { return Quat(0, 0.707107, 0, 0.707107) * p_tool_orientation.getValue(); }
+    // Quatd get_world_tool_orientation() const override { return Quat(0, 0.707107, 0, 0.707107) * p_tool_orientation.getValue(); }
 
-    haptics::ProductOfExponentials const& get_model() const { return m_model; }
+    haptics::ProductOfExponentialsBase const& get_model() const { return m_model; }
 
 private:
     HHD m_hHD = HD_INVALID_HANDLE;
     HDSchedulerHandle m_hStateHandle = HD_INVALID_HANDLE;
-    haptics::ProductOfExponentials m_model;
+    inline static constexpr ProductOfExponentials<6> m_model = ProductOfExponentials<6>({ 
+            PoEBase::Joint{{-2.497909006e-09, -1, 3.109460099e-09}, {-6.408223689e-07, -5.234776381e-07, -168.3499997}},
+            PoEBase::Joint{{-0.9996300477, 8.726720702e-10, 0.02719867218}, {-6.09569704e-07, 23.34999958, -168.3499993}},
+            PoEBase::Joint{{-0.9996300477, -2.25771741e-09, 0.02719867211}, {3.626692026, 24.91651509, -35.05853125}},
+            PoEBase::Joint{{0.02719864378, 0.001153344454, 0.9996293831}, {3.626692062, 24.91651563, -35.05853125}},
+            PoEBase::Joint{{-0.003909239161, -0.9999915649, 0.001260132262}, {7.253631522, 25.07031471, 98.24204696}},
+            PoEBase::Joint{{-0.9977928412, 0.003984173434, 0.066284029}, {7.253631545, 25.07031458, 98.24204731}},
+        },  Rigid{{7.253631046, 25.07031458, 98.24204707}, {0.6832406697, -0.006339577309, -0.7301555606, 0.003859241136}},
+        {1, 0, 0, 0, 0, 0,   0, 1, 0, 0, 0, 0,   0, -1, 1, 0, 0, 0,   0, 0, 0, -1, 0, 0,  0, 0, 0, 0, 1, 0,   0, 0, 0, 0, 0, -1},
+        {0.027202021476003355, -0.011747673314039333, -1.5602020090030568, -1.5668542467379132, 0.03913542856032643, -1.5840972948206962}
+    );
 
     static void printError(const HDErrorInfo & error, std::string const& message) {
         std::cerr << "[Touch] " << message << ": " << hdGetErrorString(error.errorCode)

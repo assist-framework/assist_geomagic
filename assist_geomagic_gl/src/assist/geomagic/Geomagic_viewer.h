@@ -10,7 +10,7 @@
 #include <array>
 #include <vector>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 class GeomagicViewer : public gl::VisualModel<Touch> {
 public:
@@ -97,8 +97,6 @@ private:
     std::array<Rigid, 7> m_attach;   // mesh b in its body of the model (frame of the driver, mm)
     bool m_attached = false;
 
-    using PoE = haptics::ProductOfExponentials;
-
     // frame given in the frame of the driver (mm) -> world (cm): base_position + base_orientation * (world_scale * p)
     static Rigid worldFrame(Touch * touch, const Rigid & inDriver) {
         const Quat base = touch->get_world_base_orientation();
@@ -126,7 +124,7 @@ private:
 
     // fixed transform of each mesh from its body of the model, at a reference configuration (mean position of the
     // stylus in the recordings of the identification). The body frames then carry the meshes: body_b * C_b.
-    void attachMeshes(const PoE & model) {
+    void attachMeshes(PoEBase const& model) {
         const std::vector<double> q{0.0613, 0.4253, 1.1133, 0.0663, 1.7183, -0.0797};   // raw angles of the driver
         const std::vector<double> theta = model.thetas(q);
 
@@ -136,11 +134,11 @@ private:
         Rigid chain(Vec3d(0, 0, 0), Quat(0.521334, -0.477714, 0.477714, 0.521334));
         for (unsigned b = 0; b < GeomagicMeshes::size(); b++) {
             const Rigid meshInDriver(chain.getCenter() * 10.0 - Vec3d(20, -25, 170), chain.getOrientation());
-            m_attach[b] = PoE::compose(PoE::inverse(model.body(b, theta)), meshInDriver);
+            m_attach[b] = PoE<6>::compose(PoE<6>::inverse(model.body(b, theta)), meshInDriver);
             if (b < GeomagicModel::size()) {
                 core::Mat<4,4, double> M;
-                GeomagicModel::getMatrix(M, b, old[b]);
-                chain = PoE::compose(chain, toRigid(M));
+                GeomagicModel::getMatrix(M, b, old[b]); // TODO : Why does it uses legacy Denavit-Hartenberg code ?
+                chain = PoE<6>::compose(chain, toRigid(M));
             }
         }
         m_attached = true;
@@ -148,7 +146,7 @@ private:
 
     // the attachment is applied in the frame of the driver, before the world transform
     Rigid meshFrame(Touch * touch, unsigned b) const {
-        const Rigid inDriver = PoE::compose(touch->get_model().body(b, touch->d_joints.getValue()), m_attach[b]);
+        const Rigid inDriver = PoE<6>::compose(touch->get_model().body(b, touch->d_joints.getValue()), m_attach[b]);
         return worldFrame(touch, inDriver);
     }
 

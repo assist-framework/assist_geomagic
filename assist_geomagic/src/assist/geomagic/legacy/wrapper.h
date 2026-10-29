@@ -1,6 +1,6 @@
 #pragma once
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 	
 #ifndef HD_EXPORT_H_DEFINE
 #define HD_EXPORT_H_DEFINE

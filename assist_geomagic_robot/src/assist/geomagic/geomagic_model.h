@@ -3,7 +3,7 @@
 #include <math.h>
 #include <assist/robot/RobotModel.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 class GeomagicModel {
 public:

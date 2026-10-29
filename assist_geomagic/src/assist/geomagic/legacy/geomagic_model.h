@@ -3,7 +3,7 @@
 #include <math.h>
 #include <assist/core/type/RigidTypes.h>
 
-namespace assist::geomagic {
+namespace assist::haptics::geomagic {
 
 struct GeomagicModel {
 
