@@ -16,7 +16,7 @@ Geomagic Touch (OpenHaptics). Measures, kinematic model and world are kept separ
   converted to cm; `scale` is a pure amplification (1: real size).
 - **Tip of the stylus**: block `ToolTip` (plugin assist_robot), pose = `end_effector`, offset = 3.419 0.014 0.444 cm.
 
-The device is opened when the block is created. It starts paused (`sync`, menu Haptic Control).
+The device is opened when the scene is loaded, and again when `device_name` changes. It starts paused (`sync`, menu Haptic Control).
 )md");
 
 
