@@ -38,7 +38,6 @@ public:
     void computeBBox(gl::BoundingBox & res) override {
         Touch * touch = getThis();
         
-        if (!m_attached) attachMeshes(touch->get_model());
         for (unsigned b = 0; b < GeomagicMeshes::size(); b++) {
             const Rigid F = meshFrame(touch, b);
             const double * p = GeomagicMeshes::getMeshPositions(b);
@@ -49,7 +48,6 @@ public:
 
     void draw(gl::VisualFlags *) override {
         Touch * touch = getThis();
-        if (!m_attached) attachMeshes(touch->get_model());
 
         glEnable(GL_LIGHTING);
         Vec4f ambient = d_ambient.getValue(), diffuse = d_diffuse.getValue(), specular = d_specular.getValue(),
@@ -94,8 +92,6 @@ public:
 
 private:
     std::vector<std::vector<Vec3d>> m_normals;
-    std::array<Rigid, 7> m_attach;   // mesh b in its body of the model (frame of the driver, mm)
-    bool m_attached = false;
 
     // frame given in the frame of the driver (mm) -> world (cm): base_position + base_orientation * (world_scale * p)
     static Rigid worldFrame(Touch * touch, const Rigid & inDriver) {
@@ -113,41 +109,9 @@ private:
         glMultMatrixd((double *) M.ptr());
     }
 
-    static Rigid toRigid(const core::Mat<4,4, double> & M) {
-        Mat3x3d R(Mat3x3d::Line(M[0][0], M[0][1], M[0][2]), Mat3x3d::Line(M[1][0], M[1][1], M[1][2]),
-                  Mat3x3d::Line(M[2][0], M[2][1], M[2][2]));
-        Quat q;
-        q.fromMatrix(R);
-        q.normalize();
-        return Rigid(Vec3d(M[0][3], M[1][3], M[2][3]), q);
-    }
-
-    // fixed transform of each mesh from its body of the model, at a reference configuration (mean position of the
-    // stylus in the recordings of the identification). The body frames then carry the meshes: body_b * C_b.
-    void attachMeshes(PoEBase const& model) {
-        const std::vector<double> q{0.0613, 0.4253, 1.1133, 0.0663, 1.7183, -0.0797};   // raw angles of the driver
-        const std::vector<double> theta = model.thetas(q);
-
-        // old placement of the meshes (cm): Q0 * product of the matrices of GeomagicModel, with the old mapping of
-        // the angles; in the frame of the driver (mm): 10 * old - (20, -25, 170)
-        const double old[6] = {q[0], q[1], -M_PI / 2 + q[2] - q[1], -M_PI / 2 - q[3], q[4], -M_PI / 2 - q[5]};
-        Rigid chain(Vec3d(0, 0, 0), Quat(0.521334, -0.477714, 0.477714, 0.521334));
-        for (unsigned b = 0; b < GeomagicMeshes::size(); b++) {
-            const Rigid meshInDriver(chain.getCenter() * 10.0 - Vec3d(20, -25, 170), chain.getOrientation());
-            m_attach[b] = PoE<6>::compose(PoE<6>::inverse(model.body(b, theta)), meshInDriver);
-            if (b < GeomagicModel::size()) {
-                core::Mat<4,4, double> M;
-                GeomagicModel::getMatrix(M, b, old[b]); // TODO : Why does it uses legacy Denavit-Hartenberg code ?
-                chain = PoE<6>::compose(chain, toRigid(M));
-            }
-        }
-        m_attached = true;
-    }
-
-    // the attachment is applied in the frame of the driver, before the world transform
+    // the meshes are in the frames of the model at theta = 0 (cm, frame of the driver): each body carries its mesh
     Rigid meshFrame(Touch * touch, unsigned b) const {
-        const Rigid inDriver = PoE<6>::compose(touch->get_model().body(b, touch->d_joints.getValue()), m_attach[b]);
-        return worldFrame(touch, inDriver);
+        return worldFrame(touch, touch->get_model().body(b, touch->d_joints.getValue()));
     }
 
     void drawPart(unsigned i) {
