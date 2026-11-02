@@ -3,7 +3,8 @@
 #include <assist/core/helper/Scheduler.h>
 
 #include <assist/haptics/Haptic.h>
-#include <assist/haptics/ProductOfExponentials.h>
+#include <assist/robot/Robot.h>
+#include <assist/robot/models/ProductOfExponentials.h>
 
 #include <HD/hd.h>
 
@@ -13,7 +14,7 @@
 
 namespace assist::haptics::geomagic {
 
-class Touch : public Haptic {
+class Touch : public Haptic, public robot::Robot {
 public:
     Params<std::string> p_deviceName;
     Params<bool> p_button1;
@@ -136,7 +137,7 @@ private:
 
         if (HD_DEVICE_ERROR(error = hdGetError())) printError(error, "servo loop");
 
-        self->ev_step.notify_event(self->get_dt());
+        // self->ev_step.notify_event(self->get_dt());
         return HD_CALLBACK_CONTINUE;
     }
 
