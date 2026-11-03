@@ -34,7 +34,7 @@ public:
 
     void init() override {
         Haptic::init();
-        open_geomagic();}
+        if (!m_openTried) open_geomagic();}   // already tried if the scene gave device_name
 
     ~Touch() override { 
         core::helper::Scheduler::removeCleanup(this);
@@ -44,11 +44,12 @@ public:
     double get_world_scale() const override { return p_scale.getValue() * 0.1; }
     // Quatd get_world_tool_orientation() const override { return Quat(0, 0.707107, 0, 0.707107) * p_tool_orientation.getValue(); }
 
-    haptics::ProductOfExponentialsBase const& get_model() const { return m_model; }
+    haptics::ProductOfExponentialsBase const& get_model() const override { return m_model; }
 
 private:
     HHD m_hHD = HD_INVALID_HANDLE;
     HDSchedulerHandle m_hStateHandle = HD_INVALID_HANDLE;
+    bool m_openTried = false;
     inline static int s_openDevices = 0;    // the scheduler of the driver is shared by all the devices
     inline static constexpr ProductOfExponentials<6> m_model = ProductOfExponentials<6>({ 
             PoEBase::Joint{{-2.497909006e-09, -1, 3.109460099e-09}, {-6.408223689e-07, -5.234776381e-07, -168.3499997}},
@@ -68,6 +69,7 @@ private:
     }
 
     void open_geomagic() {
+        m_openTried = true;
         if (m_hHD != HD_INVALID_HANDLE) return;
         if (!init_geomagic()) std::cerr << "[Touch] Couldn't initialize the device '" << p_deviceName.getValue() << "'" << std::endl;
     }
