@@ -2,6 +2,7 @@
 
 #include <math.h>
 #include <assist/robot/RobotModel.h>
+#include <assist/geomagic/TouchModel.h>
 
 namespace assist::haptics::geomagic {
 
@@ -48,6 +49,12 @@ public:
 class GeomagicRobotModel : public robot::TRobotModel<GeomagicModel> {
 public:
 private:
+};
+
+// TouchModel as a data of the scene (link "model" of the kinematics nodes)
+class TouchRobotModel : public TouchKinematics {
+public:
+    TouchRobotModel() : TouchKinematics(TouchModel) {}
 };
 
 }
