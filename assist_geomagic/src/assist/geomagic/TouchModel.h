@@ -20,6 +20,8 @@ struct TouchKinematics : ProductOfExponentials<6> {
         return {low[i], high[i]};
     }
 
+    std::vector<std::string> ikMethods() const override { return {"analytic", "dls", "dls_free"}; }
+
     // q: the previous joints, then the solution inside the limits closest to them. false: no solution, q unchanged
     bool inverseModel(const Rigid & target, robot::RobotJoints & q) const override {
         using namespace robot::ik;
