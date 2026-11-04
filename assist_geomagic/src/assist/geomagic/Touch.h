@@ -34,6 +34,7 @@ public:
 
     void init() override {
         Haptic::init();
+        Robot::init();
         if (!m_openTried) open_geomagic();}   // already tried if the scene gave device_name
 
     ~Touch() override { 
