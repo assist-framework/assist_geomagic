@@ -5,14 +5,13 @@
 namespace assist::haptics::geomagic {
 
 
-static void register_sofa_objects(void) __attribute__((constructor));
-static void register_sofa_objects(void)
-{
+static const bool sofaObjectsRegistered = []() {
     sofa::core::ObjectRegistrationData assistFFBClass("AssistForceFeedback");
     assistFFBClass.add<AssistForceFeedback<sofa::defaulttype::Rigid3Types>>(true);
 
     sofa::core::ObjectFactory::getInstance()->registerObjects(assistFFBClass);
-}
+    return true;
+}();
 
 
 }
