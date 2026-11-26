@@ -1,7 +1,10 @@
-# Geomagic plugin
-This plugin provides an interface to the Geomagic's haptic devices, but have currently only have been tested on Geomagic Touch devices.
+# Assist Geomagic
 
-`assist_geomagic` provides the base nodes to use the haptic interface in assist.\
-`assist_geomagic_gl` provides a GL rendering of the interface synchronized with the state of the assist node.
-`assist_geomagic_robot` provides the information for robotic application such as the Denavit-Hartenberg parameters.
-`assist_geomagic_sofa` provides a legacy interface with sofa, but has not been tested recently.
+Assist Geomagic connects supported Geomagic haptic devices to ASSIST so their pose, buttons and force feedback can participate in a workflow.
+
+## Modules
+
+- **`assist_geomagic`** owns device communication and haptic state.
+- **`assist_geomagic_gl`** renders the device pose in an OpenGL view.
+
+The integration is primarily tested with Geomagic Touch hardware.
