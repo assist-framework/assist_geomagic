@@ -1,42 +1,19 @@
 #pragma once
 
+#include <climits>
+
 namespace assist::haptics::geomagic {
 	
-#ifndef HD_EXPORT_H_DEFINE
-#define HD_EXPORT_H_DEFINE
-
-#if defined(WIN32)
-#  ifdef HD_EXPORTS
-#     define HDAPI __declspec(dllexport)
+#ifdef _WIN32
+#  ifdef assist_geomagic_EXPORTS
+#    define ASSIST_GEOMAGIC_HD_API __declspec(dllexport)
 #  else
-#     define HDAPI __declspec(dllimport)
+#    define ASSIST_GEOMAGIC_HD_API __declspec(dllimport)
 #  endif
-#  define HDAPIENTRY  __stdcall
-#  define HDCALLBACK  __stdcall
-#endif /* WIN32 */
-
-#if defined(linux)
-#  define HDAPI
-// #  define HDAPIENTRY  __attribute__((stdcall))
-// #  define HDCALLBACK  __attribute__((stdcall))
-#  define HDAPIENTRY  
-#  define HDCALLBACK  
-#endif /* linux */
-
-#if defined(__APPLE__)
-#  define HDAPI
-#  define HDAPIENTRY
-#  define HDCALLBACK
-#endif /* __APPLE__ */
-
-#endif /* HD_EXPORT_H_DEFINE */	
-
-/* Maximum value an `unsigned short int' can hold.  (Minimum is 0).  */
-#undef USHRT_MAX
-#if __SHRT_MAX__ == __INT_MAX__
-# define USHRT_MAX (SHRT_MAX * 2U + 1U)
+#  define ASSIST_GEOMAGIC_HD_CALL __stdcall
 #else
-# define USHRT_MAX (SHRT_MAX * 2 + 1)
+#  define ASSIST_GEOMAGIC_HD_API
+#  define ASSIST_GEOMAGIC_HD_CALL
 #endif
 
 #define HD_CALLBACK_DONE     0
@@ -66,7 +43,7 @@ typedef const char *HDstring;
 typedef unsigned int HDenum;      
 typedef int HDint;   
 typedef unsigned short HDushort;    
-typedef HDCallbackCode (HDCALLBACK *HDSchedulerCallback)(void *pUserData); 
+typedef HDCallbackCode (ASSIST_GEOMAGIC_HD_CALL *HDSchedulerCallback)(void *pUserData); 
 
 typedef struct      
 {      
@@ -76,36 +53,36 @@ typedef struct
 } HDErrorInfo;      
 
 
-HDAPI void HDAPIENTRY hdMakeCurrentDevice(HHD hHD);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdMakeCurrentDevice(HHD hHD);
 
-HDAPI HDstring HDAPIENTRY hdGetErrorString(HDerror errorCode);
+ASSIST_GEOMAGIC_HD_API HDstring ASSIST_GEOMAGIC_HD_CALL hdGetErrorString(HDerror errorCode);
 
-HDAPI HDErrorInfo HDAPIENTRY hdGetError();
+ASSIST_GEOMAGIC_HD_API HDErrorInfo ASSIST_GEOMAGIC_HD_CALL hdGetError();
 
-HDAPI void HDAPIENTRY hdBeginFrame(HHD hHD);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdBeginFrame(HHD hHD);
 
-HDAPI void HDAPIENTRY hdGetIntegerv(HDenum pname, HDint *params);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdGetIntegerv(HDenum pname, HDint *params);
 
-HDAPI void HDAPIENTRY hdGetDoublev(HDenum pname, HDdouble *params);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdGetDoublev(HDenum pname, HDdouble *params);
 
-HDAPI void HDAPIENTRY hdSetDoublev(HDenum pname, const HDdouble *params);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdSetDoublev(HDenum pname, const HDdouble *params);
 
-HDAPI void HDAPIENTRY hdEndFrame(HHD hHD);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdEndFrame(HHD hHD);
 
-HDAPI HHD HDAPIENTRY hdInitDevice(HDstring pConfigName);
+ASSIST_GEOMAGIC_HD_API HHD ASSIST_GEOMAGIC_HD_CALL hdInitDevice(HDstring pConfigName);
 
-HDAPI void HDAPIENTRY hdEnable(HDenum cap);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdEnable(HDenum cap);
 
-HDAPI void HDAPIENTRY hdStartScheduler();
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdStartScheduler();
 
-HDAPI HDSchedulerHandle HDAPIENTRY hdScheduleAsynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority);
+ASSIST_GEOMAGIC_HD_API HDSchedulerHandle ASSIST_GEOMAGIC_HD_CALL hdScheduleAsynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority);
 
-HDAPI void HDAPIENTRY hdScheduleSynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdScheduleSynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority);
 
-HDAPI void HDAPIENTRY hdUnschedule(HDSchedulerHandle handle);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdUnschedule(HDSchedulerHandle handle);
 
-HDAPI void HDAPIENTRY hdStopScheduler();
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdStopScheduler();
 
-HDAPI void HDAPIENTRY hdDisableDevice(HHD hHD);
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdDisableDevice(HHD hHD);
 
 }

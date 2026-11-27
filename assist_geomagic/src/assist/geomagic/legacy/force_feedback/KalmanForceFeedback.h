@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <climits>
 #include <assist/geomagic/legacy/force_feedback/GeomagicForceFeedback.h>
 #include <assist/core/model/nodes/TaskNode.h>

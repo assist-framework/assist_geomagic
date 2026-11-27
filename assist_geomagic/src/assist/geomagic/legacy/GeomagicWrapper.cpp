@@ -1,73 +1,70 @@
 #include "wrapper.h"
 #include <HD/hd.h>
-#include <HDU/hdu.h>
-#include <HDU/hduError.h>
-#include <HDU/hduVector.h>
 
 namespace assist::haptics::geomagic {
 	
-HDAPI void HDAPIENTRY hdMakeCurrentDevice(HHD hHD) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdMakeCurrentDevice(HHD hHD) {
 	::hdMakeCurrentDevice(hHD);
 }
 
-HDAPI HDstring HDAPIENTRY hdGetErrorString(HDerror errorCode) {
+ASSIST_GEOMAGIC_HD_API HDstring ASSIST_GEOMAGIC_HD_CALL hdGetErrorString(HDerror errorCode) {
 	return ::hdGetErrorString(errorCode);
 }
 
-HDAPI HDErrorInfo HDAPIENTRY hdGetError() {
-	const ::HDErrorInfo & err = ::hdGetError();	
-	return *((HDErrorInfo*) &err);
+ASSIST_GEOMAGIC_HD_API HDErrorInfo ASSIST_GEOMAGIC_HD_CALL hdGetError() {
+	const ::HDErrorInfo err = ::hdGetError();	
+	return {err.errorCode, err.internalErrorCode, err.hHD};
 }
 
-HDAPI void HDAPIENTRY hdBeginFrame(HHD hHD) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdBeginFrame(HHD hHD) {
 	::hdBeginFrame(hHD);
 }
 
-HDAPI void HDAPIENTRY hdGetIntegerv(HDenum pname, HDint *params) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdGetIntegerv(HDenum pname, HDint *params) {
 	::hdGetIntegerv(pname,params);
 }
 
-HDAPI void HDAPIENTRY hdGetDoublev(HDenum pname, HDdouble *params) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdGetDoublev(HDenum pname, HDdouble *params) {
 	::hdGetDoublev(pname, params);
 }
 
-HDAPI void HDAPIENTRY hdSetDoublev(HDenum pname, const HDdouble *params) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdSetDoublev(HDenum pname, const HDdouble *params) {
 	::hdSetDoublev(pname, params);
 }
 
-HDAPI void HDAPIENTRY hdEndFrame(HHD hHD) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdEndFrame(HHD hHD) {
 	::hdEndFrame(hHD);
 }
 
-HDAPI HHD HDAPIENTRY hdInitDevice(HDstring pConfigName) {
+ASSIST_GEOMAGIC_HD_API HHD ASSIST_GEOMAGIC_HD_CALL hdInitDevice(HDstring pConfigName) {
 	return ::hdInitDevice(pConfigName);
 }
 
-HDAPI void HDAPIENTRY hdEnable(HDenum cap) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdEnable(HDenum cap) {
 	::hdEnable(cap);
 }
 
-HDAPI void HDAPIENTRY hdStartScheduler() {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdStartScheduler() {
 	::hdStartScheduler();
 }
 
-HDAPI HDSchedulerHandle HDAPIENTRY hdScheduleAsynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority) {
+ASSIST_GEOMAGIC_HD_API HDSchedulerHandle ASSIST_GEOMAGIC_HD_CALL hdScheduleAsynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority) {
 	return ::hdScheduleAsynchronous(pCallback,pUserData,nPriority);
 }
 
-HDAPI void HDAPIENTRY hdScheduleSynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdScheduleSynchronous(HDSchedulerCallback pCallback, void *pUserData, HDushort nPriority) {
 	::hdScheduleSynchronous(pCallback,pUserData,nPriority);
 }
 
-HDAPI void HDAPIENTRY hdUnschedule(HDSchedulerHandle handle) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdUnschedule(HDSchedulerHandle handle) {
     ::hdUnschedule(handle);
 }
 
-HDAPI void HDAPIENTRY hdStopScheduler() {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdStopScheduler() {
     ::hdStopScheduler();
 }
 
-HDAPI void HDAPIENTRY hdDisableDevice(HHD hHD) {
+ASSIST_GEOMAGIC_HD_API void ASSIST_GEOMAGIC_HD_CALL hdDisableDevice(HHD hHD) {
     ::hdDisableDevice(hHD);
 }
 
