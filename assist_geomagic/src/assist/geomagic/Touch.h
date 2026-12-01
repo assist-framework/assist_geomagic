@@ -29,9 +29,9 @@ public:
     Params<bool> p_button1;
     Params<bool> p_button2;
 
-    Touch()
+    Touch(std::string && device_name = "Default Device")
         : m_buffered_button(false)
-        , p_deviceName(_init(std::string("Default Device"), "device_name", "Name of the Geomagic, should match the one given in the Touch_AdvancedConfig tool."))
+        , p_deviceName(_init(std::forward<std::string>(device_name), "device_name", "Name of the Geomagic, should match the one given in the Touch_AdvancedConfig tool."))
         , p_button1(_init(false, "button1", "The button near the tip of the stylus. True when pressed"))
         , p_button2(_init(false, "button2", "The button near the rear of the stylus. True when pressed"))
     {
